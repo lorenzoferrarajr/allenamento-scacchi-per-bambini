@@ -7,6 +7,7 @@ import { scuoti } from '../../shared/js/feedback.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
 import { stelleDaErrori } from '../../shared/js/progressi.js';
+import { detto, toccaColonna, toccaTraversa, trovaCasa, aiutoCasa, casaSbagliata, altraCasa } from '../../shared/js/frasi.js';
 
 const COLONNE = [...LETTERE]; // 'abcdefgh' → ['a', …, 'h']
 const ICONA = '../../shared/img/icone/coordinate.svg';
@@ -18,11 +19,7 @@ const mescola = (lista) => {
   return a;
 };
 
-// Come si pronunciano le lettere (la sintesi vocale leggerebbe "e" come congiunzione, "h" muta…)
-const LETTERA_VOCE = { a: 'a', b: 'bi', c: 'ci', d: 'di', e: 'e', f: 'effe', g: 'gi', h: 'acca' };
-const NUMERO_VOCE = ['', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto'];
 const scritto = (c) => c.toUpperCase();
-const detto = (c) => `${LETTERA_VOCE[c[0]]}, ${NUMERO_VOCE[c[1]]}`;
 
 // Spiegazioni mostrate la prima volta che si incontra un tipo di livello
 const PRESENTAZIONI = {
@@ -95,19 +92,19 @@ function trovaSullaScacchiera(tipo, bersaglio, { aiuto }) {
     let testo, voce, giusta, zona, luci;
     if (tipo === 'colonna') {
       testo = `Tocca la colonna ${bersaglio.toUpperCase()}!`;
-      voce = `Tocca una casa della colonna ${LETTERA_VOCE[bersaglio]}!`;
+      voce = toccaColonna(bersaglio);
       giusta = (c) => c[0] === bersaglio;
       zona = caseColonna(bersaglio);
       luci = { colonna: bersaglio };
     } else if (tipo === 'traversa') {
       testo = `Tocca la traversa ${bersaglio}!`;
-      voce = `Tocca una casa della traversa ${NUMERO_VOCE[bersaglio]}!`;
+      voce = toccaTraversa(bersaglio);
       giusta = (c) => c[1] === bersaglio;
       zona = caseTraversa(bersaglio);
       luci = { traversa: bersaglio };
     } else {
       testo = `Trova la casa ${scritto(bersaglio)}!`;
-      voce = `Trova la casa ${detto(bersaglio)}!`;
+      voce = trovaCasa(bersaglio);
       giusta = (c) => c === bersaglio;
       zona = [bersaglio];
       luci = { colonna: bersaglio[0], traversa: bersaglio[1] };
@@ -133,12 +130,12 @@ function trovaSullaScacchiera(tipo, bersaglio, { aiuto }) {
       suona('errore');
       lampeggiaSbagliata(c);
       // Dire il nome della casa toccata aiuta a capire dove si è sbagliato
-      if (tipo === 'casa') parla(`Questa è la casa ${detto(c)}. Cerca ${detto(bersaglio)}!`);
+      if (tipo === 'casa') parla(casaSbagliata(c, bersaglio));
       if (errori === 2) {
         accendi(luci);
         sc.segna(tipo === 'casa' ? [...caseColonna(bersaglio[0]), ...caseTraversa(bersaglio[1])] : zona, 'evidenziata');
         istruzione(testo, { voce: tipo === 'casa'
-          ? `Ti aiuto io: la casa ${detto(bersaglio)} è dove si incrociano le case blu!`
+          ? aiutoCasa(bersaglio)
           : 'Ti aiuto io: tocca una casa blu!' });
       }
     };
@@ -184,7 +181,7 @@ function nomeDellaCasa(bersaglio) {
         b.classList.add('nome-casa--sbagliata');
         suona('errore');
         scuoti(b);
-        parla(`No, ${detto(c)} è un'altra casa. Guarda la lettera sotto e il numero a sinistra!`);
+        parla(altraCasa(c));
         accendi({ colonna: bersaglio[0], traversa: bersaglio[1] });
       });
       return b;

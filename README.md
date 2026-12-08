@@ -30,6 +30,26 @@ npm test          # logica dei pezzi e validità dei livelli (node --test, nessu
 npm run verifica  # tutti i file sono nella cache offline?
 ```
 
+### Voci (Amazon Polly)
+
+Le istruzioni sono frasi registrate con Amazon Polly, voci **Beatrice** e **Lorenzo**
+(motore *generative*), in `shared/audio/voce/<voce>/<id>.mp3`; `indice.json` elenca le
+frasi. Il bambino sceglie la voce, e se è un bimbo o una bimba, nella schermata
+"Chi gioca?" della home (si apre da sola la prima volta, poi col pulsante in alto a destra).
+Le frasi per bimbo/bimba si scrivono con `genere('Bravo!', 'Brava!')` (`shared/js/impostazioni.js`).
+
+Dopo aver aggiunto o cambiato una frase:
+
+```sh
+npm run voci   # registra le frasi nuove e cancella quelle non più usate
+```
+
+Serve l'AWS CLI con il profilo `polly-voice-generation`. Lo script trova da solo le frasi
+fisse nei giochi e nei `livelli.json`; quelle "con i buchi" (nomi dei pezzi, case, punti)
+stanno in `shared/js/frasi.js` e vengono provate con tutti i valori. Se una frase non è
+registrata l'app usa la sintesi vocale del dispositivo e, in locale, lo segnala nella console
+(`[voce] frase non registrata`).
+
 ### Provare su un tablet nella rete di casa
 
 Il tablet può aprire `http://<ip-del-computer>:8000` per provare l'interfaccia, ma

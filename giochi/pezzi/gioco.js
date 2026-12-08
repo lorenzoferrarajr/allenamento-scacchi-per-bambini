@@ -3,6 +3,7 @@ import { NOMI, nomeConArticolo, tipo } from '../../shared/js/pezzi.js';
 import { istruzione, schermataPresentazione } from '../../shared/js/ui.js';
 import { suona, parla } from '../../shared/js/audio.js';
 import { scuoti } from '../../shared/js/feedback.js';
+import { toccaPezzo, nonQuestoPezzo, duePezzi } from '../../shared/js/frasi.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
 import { stelleDaErrori } from '../../shared/js/progressi.js';
@@ -18,8 +19,6 @@ const PRESENTAZIONI = {
   N: 'Questo è il cavallo: salta sopra gli altri pezzi!',
   P: 'Questo è il pedone: è piccolo, ma è coraggioso!',
 };
-const PLURALI = { K: 're', Q: 'donne', R: 'torri', B: 'alfieri', N: 'cavalli', P: 'pedoni' };
-const FEMMINILI = new Set(['Q', 'R']);
 
 const maiuscolo = (s) => s.toUpperCase();
 const primaMaiuscola = (s) => s[0].toUpperCase() + s.slice(1);
@@ -89,7 +88,7 @@ function chiE(liv) {
         return b;
       }));
       const nome = nomeConArticolo(tipo(bersaglio));
-      istruzione(`Dov'è ${maiuscolo(nome)}?`, { voce: `Tocca ${nome}!` });
+      istruzione(`Dov'è ${maiuscolo(nome)}?`, { voce: toccaPezzo(tipo(bersaglio)) });
     }
 
     function tocca(carta, codice, bersaglio) {
@@ -106,7 +105,7 @@ function chiE(liv) {
         suona('errore');
         scuoti(carta);
         const t = tipo(codice);
-        parla(`No, ${FEMMINILI.has(t) ? 'questa' : 'questo'} è ${nomeConArticolo(t)}. Cerca ${nomeConArticolo(tipo(bersaglio))}!`);
+        parla(nonQuestoPezzo(t, tipo(bersaglio)));
       }
     }
 
@@ -155,7 +154,7 @@ function memory(liv) {
         trovate++;
         await attendi(500);
         suona('giusto');
-        parla(`Due ${PLURALI[tipo(a.codice)]}!`);
+        parla(duePezzi(tipo(a.codice)));
         if (trovate === liv.coppie.length) {
           await attendi(1200);
           const n = liv.coppie.length;

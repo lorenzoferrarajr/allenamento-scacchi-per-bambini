@@ -38,14 +38,6 @@
   box-shadow: var(--ombra);
 }
 
-.pulsante--tondo {
-  padding: 0;
-  width: var(--tocco-min);
-  border-radius: 50%;
-  font-size: 2rem;
-  flex: none;
-}
-
 .fumetto {
   flex: 1;
   display: flex;
@@ -103,14 +95,6 @@
 .finestra__titolo { margin: 0; font-size: clamp(2rem, 6vmin, 3.2rem); font-weight: 900; }
 .finestra__pulsanti { display: flex; gap: calc(var(--spazio) * 2); }
 
-.pulsante--grande {
-  width: clamp(96px, 16vmin, 130px);
-  height: clamp(96px, 16vmin, 130px);
-  padding: 0;
-  border-radius: 50%;
-  font-size: clamp(2.5rem, 7vmin, 3.5rem);
-}
-.pulsante--verde { background: var(--c-verde); color: var(--c-bianco); }
 
 .finestra__emoji { font-size: clamp(4rem, 14vmin, 7rem); line-height: 1; }
 .finestra__immagine { width: clamp(140px, 30vmin, 260px); filter: drop-shadow(0 6px 8px rgba(31, 42, 68, 0.2)); }

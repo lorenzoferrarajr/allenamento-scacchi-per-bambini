@@ -12,12 +12,14 @@
 
 import { creaBarra, schermataLivelli, schermataVittoria, schermataRiprova, numeroLivello } from './ui.js';
 import { salvaLivello } from './progressi.js';
+import { genere } from './impostazioni.js';
 
-const FRASI = {
-  3: ['Fantastico!', 'Super!', 'Evviva!', 'Perfetto!'],
-  2: ['Molto bene!', 'Ottimo lavoro!'],
-  1: ["Ce l'hai fatta!", 'Ben fatto!'],
-};
+// Funzione e non costante: bimbo/bimba si può cambiare in ogni momento.
+const FRASI = () => ({
+  3: ['Fantastico!', 'Super!', 'Evviva!', 'Perfetto!', genere('Bravissimo!', 'Bravissima!'), genere('Sei un campione!', 'Sei una campionessa!')],
+  2: ['Molto bene!', 'Ottimo lavoro!', genere('Bravo!', 'Brava!')],
+  1: ["Ce l'hai fatta!", 'Ben fatto!', genere('Bravo, continua così!', 'Brava, continua così!')],
+});
 const aCaso = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
 export async function avviaGioco({ id, titolo, icona, livelli, gioca }) {
@@ -33,7 +35,7 @@ export async function avviaGioco({ id, titolo, icona, livelli, gioca }) {
       continue;
     }
     salvaLivello(id, n, stelle);
-    const scelta = await schermataVittoria({ stelle, testo: testo ?? aCaso(FRASI[stelle]) });
+    const scelta = await schermataVittoria({ stelle, testo: testo ?? aCaso(FRASI()[stelle]) });
     if (scelta === 'avanti') n = n + 1 < livelli.length ? n + 1 : await scegli();
   }
 }

@@ -8,9 +8,13 @@
 // IMPORTANTE: a ogni rilascio incrementare VERSIONE, altrimenti i tablet
 // continueranno a usare i file vecchi. Dopo aver aggiunto un file al progetto
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
+//
+// Le frasi registrate (shared/audio/voce/<voce>/<id>.mp3) non sono elencate qui:
+// si leggono da shared/audio/voce/indice.json. Il nome di ogni file dipende dal
+// testo della frase, quindi quelle già scaricate si riprendono dalla cache vecchia.
 // ==========================================================
 
-const VERSIONE = 'v7';
+const VERSIONE = 'v8';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
@@ -28,6 +32,7 @@ const FILE_DA_CACHARE = [
   'shared/css/scacchiera.css',
   'shared/js/audio.js',
   'shared/js/feedback.js',
+  'shared/js/frasi.js',
   'shared/js/gioco.js',
   'shared/js/impostazioni.js',
   'shared/js/giochi.js',
@@ -41,6 +46,7 @@ const FILE_DA_CACHARE = [
   'shared/js/scacchiera.js',
   'shared/js/ui.js',
   'shared/vendor/chess.js',
+  'shared/audio/voce/indice.json',
   'shared/img/icone/coordinate.svg',
   'shared/img/icone/scacchiera.svg',
   'shared/img/icone/stella.svg',
@@ -108,10 +114,26 @@ const IN_SVILUPPO = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
     caches.open(NOME_CACHE)
-      .then((cache) => cache.addAll(FILE_DA_CACHARE.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(async (cache) => {
+        await cache.addAll(FILE_DA_CACHARE.map((f) => new Request(f, { cache: 'reload' })));
+        await salvaVoci(cache);
+      })
       .then(() => self.skipWaiting())
   );
 });
+
+async function salvaVoci(cache) {
+  const indice = await (await cache.match('shared/audio/voce/indice.json')).json();
+  const ids = Object.keys(indice.frasi);
+  const urls = indice.voci.flatMap((v) => ids.map((id) => new URL(`shared/audio/voce/${v.toLowerCase()}/${id}.mp3`, self.location).href));
+  const daScaricare = [];
+  for (const url of urls) {
+    const vecchia = await caches.match(url); // da una versione precedente della cache
+    if (vecchia) await cache.put(url, vecchia);
+    else daScaricare.push(url);
+  }
+  for (let i = 0; i < daScaricare.length; i += 40) await cache.addAll(daScaricare.slice(i, i + 40));
+}
 
 self.addEventListener('activate', (evento) => {
   evento.waitUntil(

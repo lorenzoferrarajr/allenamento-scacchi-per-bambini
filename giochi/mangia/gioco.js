@@ -7,11 +7,11 @@ import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
 import { stelleDaErrori } from '../../shared/js/progressi.js';
 import { mosseMinime } from '../../shared/js/ricerca.js';
+import { mangialiTutti, eraDifeso } from '../../shared/js/frasi.js';
 
 const immagine = (codice) => new URL(`../../shared/img/pezzi/${codice}.svg`, import.meta.url).href;
 const attendi = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const RIFIUTI_PRIMA_DELL_AIUTO = 2;
-const FEMMINILI = new Set(['Q', 'R']);
 
 const INTRO = {
   mangiare: { immagine: 'bP', testo: 'Si MANGIA così!', voce: 'Per mangiare un pezzo nemico, vai sulla sua casa! Il pezzo mangiato esce dalla scacchiera.' },
@@ -52,7 +52,7 @@ function giocaTutti(liv) {
   sc.opz.mostraMosse = !!liv.aiuto;
   const nome = nomeConArticolo(liv.pezzo);
   const testo = `Mangia tutti i pezzi NERI con ${nome.toUpperCase()}!`;
-  istruzione(testo, { voce: `I pezzi neri dormono. Mangiali tutti con ${nome}!` });
+  istruzione(testo, { voce: mangialiTutti(liv.pezzo) });
 
   const ottimo = mosseMinime(liv);
   let mosse = 0, rifiuti = 0;
@@ -105,7 +105,7 @@ function giocaSicuro(liv) {
         await sc.muovi(difensori[0], m.a);
         suona('cattura');
         const t = tipo(m.cattura);
-        parla(`Ops! ${nomeConArticolo(t)} era ${FEMMINILI.has(t) ? 'difesa' : 'difeso'}!`);
+        parla(eraDifeso(t));
         await attendi(1800);
         prepara();
         return;

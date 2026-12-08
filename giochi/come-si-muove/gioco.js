@@ -6,6 +6,7 @@ import { suona } from '../../shared/js/audio.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
 import { mosseMinime } from '../../shared/js/ricerca.js';
+import { prendiStelle } from '../../shared/js/frasi.js';
 
 const URL_STELLA = new URL('../../shared/img/icone/stella.svg', import.meta.url).href;
 const immagine = (codice) => new URL(`../../shared/img/pezzi/${codice}.svg`, import.meta.url).href;
@@ -76,7 +77,7 @@ async function gioca(liv) {
 
   const nome = nomeConArticolo(liv.pezzo);
   const testo = liv.istruzione ?? `Prendi le stelle con ${nome.toUpperCase()}!`;
-  istruzione(testo, { voce: liv.voce ?? `Prendi tutte le stelle con ${nome}!` });
+  istruzione(testo, { voce: liv.voce ?? prendiStelle(liv.pezzo) });
 
   return new Promise((fine) => {
     partita = { mosse: 0, rifiuti: 0, ottimo: mosseMinime(liv), testo, fine };

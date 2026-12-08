@@ -1,18 +1,18 @@
 // Gioco 6 — Quanto vale? Il valore dei pezzi: confronti, somme, la cattura migliore.
 import { Scacchiera } from '../../shared/js/scacchiera.js';
-import { VALORI, NOMI, nomeConArticolo, caseRaggiungibili, leggiFen, colore, tipo } from '../../shared/js/pezzi.js';
+import { VALORI, NOMI, caseRaggiungibili, leggiFen, colore, tipo } from '../../shared/js/pezzi.js';
 import { istruzione } from '../../shared/js/ui.js';
 import { suona, parla } from '../../shared/js/audio.js';
 import { scuoti } from '../../shared/js/feedback.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
 import { stelleDaErrori } from '../../shared/js/progressi.js';
+import { valoriDiversi, sommaPunti, catturaMigliore, catturaPeggiore } from '../../shared/js/frasi.js';
 
 const area = document.querySelector('#tavolo');
 const immagine = (codice) => new URL(`../../shared/img/pezzi/${codice}.svg`, import.meta.url).href;
 const attendi = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const ORDINE = ['P', 'N', 'B', 'R', 'Q'];
-const PUNTI = (n) => (n === 1 ? '1 punto' : `${n} punti`);
 const aCaso = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const mescola = (lista) => {
   const a = [...lista];
@@ -122,7 +122,7 @@ function confronta(liv) {
         errori++;
         suona('errore');
         scuoti(el);
-        parla(`${nomeConArticolo(t)} vale ${VALORI[t]}, ${nomeConArticolo(altro)} vale ${VALORI[altro]}!`);
+        parla(valoriDiversi(t, altro));
         setTimeout(() => { griglia.querySelectorAll('.carta__valore').forEach((v) => v.remove()); bloccato = false; }, 2200);
       }
     }
@@ -164,7 +164,7 @@ function somma(liv) {
         bloccato = true;
         b.classList.add('numero--giusto');
         suona('giusto');
-        parla(gruppo.map((t) => VALORI[t]).join(' più ') + ` fa ${totale}!`);
+        parla(sommaPunti(gruppo));
         avanzamento.children[turno].classList.add('fatto');
         turno++;
         setTimeout(() => (turno < liv.gruppi.length ? nuovoTurno() : fine(stelleDaErrori(errori))), 1800);
@@ -208,14 +208,14 @@ function cattura(liv) {
       if (VALORI[tipo(m.cattura)] === massimo) {
         sc.segna(m.a, 'giusta');
         suona('giusto');
-        parla(`Sì! ${nomeConArticolo(tipo(m.cattura))} vale ${PUNTI(massimo)}!`);
+        parla(catturaMigliore(tipo(m.cattura)));
         await attendi(1600);
         if (++indice < liv.posizioni.length) prepara();
         else fine(stelleDaErrori(errori, 1));
       } else {
         errori++;
         sc.segna(m.a, 'sbagliata');
-        parla(`${nomeConArticolo(tipo(m.cattura))} vale solo ${PUNTI(VALORI[tipo(m.cattura)])}. C'è di meglio!`);
+        parla(catturaPeggiore(tipo(m.cattura)));
         await attendi(2200);
         prepara();
       }

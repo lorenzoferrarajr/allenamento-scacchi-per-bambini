@@ -1,6 +1,7 @@
 // Gioco 7 — Scacco! Riconoscere lo scacco, darlo, e salvare il re.
 import { Scacchiera } from '../../shared/js/scacchiera.js';
-import { nomeConArticolo, tipo } from '../../shared/js/pezzi.js';
+import { tipo } from '../../shared/js/pezzi.js';
+import { daScacco, nonAttacca } from '../../shared/js/frasi.js';
 import { istruzione, schermataPresentazione } from '../../shared/js/ui.js';
 import { suona, parla } from '../../shared/js/audio.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
@@ -97,14 +98,14 @@ function riconosci(liv) {
         bloccato = true;
         sc.segna(c, 'giusta');
         suona('giusto');
-        parla(`Sì! ${nomeConArticolo(tipo(codice))} dà scacco al re!`);
+        parla(daScacco(tipo(codice)));
         setTimeout(() => (++i < liv.posizioni.length ? carica() : (sc.opz.suTocco = null, fine(stelleDaErrori(errori)))), 1800);
       } else if (codice && codice[0] === 'b') {
         errori++;
         suona('errore');
         sc.segna(c, 'sbagliata');
         setTimeout(() => sc.elementoCasa(c)?.classList.remove('casa--sbagliata'), 600);
-        parla(`No, ${nomeConArticolo(tipo(codice))} non attacca il re.`);
+        parla(nonAttacca(tipo(codice)));
       }
       return true;
     };

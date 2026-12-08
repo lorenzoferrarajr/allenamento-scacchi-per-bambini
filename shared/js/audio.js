@@ -3,13 +3,18 @@
 //
 // - Gli effetti sono sintetizzati con Web Audio: nessun file da scaricare,
 //   funzionano offline.
-// - La voce usa un file registrato se indicato (opzione "file"), altrimenti
-//   la sintesi vocale del dispositivo in italiano.
+// - La voce usa le frasi registrate con Amazon Polly (Beatrice o Lorenzo,
+//   scelta nella schermata "Chi gioca?"), in shared/audio/voce/.
+//   Se una frase non è registrata la si cerca frase per frase
+//   ("Questa è la casa e, quattro." + "Cerca bi, due!"); se manca ancora
+//   si usa la sintesi vocale del dispositivo in italiano.
+//   Per registrare le frasi nuove: npm run voci
 // - Su iPad/iPhone l'audio parte solo dopo un tocco: chiamare sbloccaAudio()
 //   dentro un gestore di tocco (lo fa già ui.schermataInizio()).
 // ==========================================================
 
 import { impostazioni } from './impostazioni.js';
+import { idFrase, dividiFrasi } from './frasi.js';
 
 const IN_BROWSER = typeof window !== 'undefined';
 let ctx = null;
@@ -92,20 +97,90 @@ if (IN_BROWSER && 'speechSynthesis' in window) {
   speechSynthesis.addEventListener?.('voiceschanged', () => { voceItaliana = scegliVoce(); });
 }
 
+// ---------- Frasi registrate ----------
+
+const URL_VOCI = typeof window !== 'undefined' ? new URL('../audio/voce/', import.meta.url) : null;
+const IN_SVILUPPO = IN_BROWSER && ['localhost', '127.0.0.1'].includes(location.hostname);
+let indice = null;           // Promise<Set<id>>
+const clip = new Map();      // 'beatrice/id' → Promise<AudioBuffer>
+let sorgenti = [];           // clip in riproduzione
+let turnoVoce = 0;           // cambia a ogni parla()/zitto(): le frasi vecchie non partono più
+
+function frasiRegistrate() {
+  indice ??= fetch(new URL('indice.json', URL_VOCI))
+    .then((r) => (r.ok ? r.json() : { frasi: {} }))
+    .then((d) => new Set(Object.keys(d.frasi)))
+    .catch(() => new Set());
+  return indice;
+}
+
+/** Le clip con cui dire il testo, oppure null se manca una registrazione. */
+async function clipPer(testo) {
+  const registrate = await frasiRegistrate();
+  const intero = idFrase(testo);
+  if (registrate.has(intero)) return [intero];
+  const pezzi = dividiFrasi(testo).map(idFrase);
+  if (pezzi.length > 1 && pezzi.every((id) => registrate.has(id))) return pezzi;
+  if (IN_SVILUPPO) console.warn('[voce] frase non registrata (npm run voci):', testo);
+  return null;
+}
+
+function caricaClip(narratore, id) {
+  const chiave = `${narratore.toLowerCase()}/${id}`;
+  if (!clip.has(chiave)) {
+    const promessa = fetch(new URL(`${chiave}.mp3`, URL_VOCI))
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      // forma con callback: Safari vecchi non restituiscono una Promise
+      .then((dati) => new Promise((ok, ko) => contesto().decodeAudioData(dati, ok, ko)));
+    promessa.catch(() => clip.delete(chiave));
+    clip.set(chiave, promessa);
+  }
+  return clip.get(chiave);
+}
+
+async function diRegistrato(testo, turno) {
+  const c = contesto();
+  const ids = c && await clipPer(testo);
+  if (turno !== turnoVoce) return;
+  if (!ids) { sintetizza(testo); return; }
+  try {
+    const buffer = await Promise.all(ids.map((id) => caricaClip(impostazioni().narratore, id)));
+    if (turno !== turnoVoce) return;
+    let t = c.currentTime + 0.03;
+    sorgenti = buffer.map((b) => {
+      const s = c.createBufferSource();
+      s.buffer = b;
+      s.connect(c.destination);
+      s.start(t);
+      t += b.duration + 0.12;
+      return s;
+    });
+  } catch {
+    if (turno === turnoVoce) sintetizza(testo);
+  }
+}
+
+/** Scarica in anticipo la registrazione (es. il saluto nella schermata "Chi gioca?"). */
+export async function preparaVoce(testo, narratore = impostazioni().narratore) {
+  if (!contesto()) return;
+  const ids = await clipPer(testo);
+  ids?.forEach((id) => caricaClip(narratore, id).catch(() => {}));
+}
+
 /**
  * Legge un testo ad alta voce.
  * @param {string} testo
- * @param {{file?: string}} opzioni  file: URL di una registrazione (preferita alla sintesi)
+ * @param {{file?: string}} opzioni  file: URL di una registrazione specifica
  */
 export function parla(testo, { file } = {}) {
   zitto();
-  if (!impostazioni().voce) return;
+  if (!impostazioni().voce || !testo) return;
   if (file) {
     audioCorrente = new Audio(file);
     audioCorrente.play().catch(() => sintetizza(testo));
     return;
   }
-  sintetizza(testo);
+  diRegistrato(testo, turnoVoce);
 }
 
 let attesaVoce = null;
@@ -123,6 +198,9 @@ function sintetizza(testo) {
 }
 
 export function zitto() {
+  turnoVoce++;
+  sorgenti.forEach((s) => { try { s.stop(); } catch { /* già finita */ } });
+  sorgenti = [];
   clearTimeout(attesaVoce);
   if (audioCorrente) { audioCorrente.pause(); audioCorrente = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();

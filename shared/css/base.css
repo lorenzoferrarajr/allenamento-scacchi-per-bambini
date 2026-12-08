@@ -89,10 +89,37 @@ img { -webkit-user-drag: none; user-select: none; }
   box-shadow: 0 2px 0 rgba(31, 42, 68, 0.15);
 }
 
+.pulsante--tondo {
+  padding: 0;
+  width: var(--tocco-min);
+  border-radius: 50%;
+  font-size: 2rem;
+  flex: none;
+}
+
+.pulsante--grande {
+  width: clamp(96px, 16vmin, 130px);
+  height: clamp(96px, 16vmin, 130px);
+  padding: 0;
+  border-radius: 50%;
+  font-size: clamp(2.5rem, 7vmin, 3.5rem);
+}
+.pulsante--verde { background: var(--c-verde); color: var(--c-bianco); }
+.chi-gioca__fatto:disabled { opacity: 0.35; box-shadow: none; transform: none; cursor: default; }
+
 /* ---------- Menu principale ---------- */
 .intestazione {
+  position: relative;
   text-align: center;
-  padding: var(--spazio) var(--spazio) 0;
+  padding: var(--spazio) calc(var(--spazio) + var(--tocco-min) + 8px) 0;
+}
+.intestazione__chi {
+  position: absolute;
+  top: var(--spazio);
+  right: var(--spazio);
+  width: calc(var(--tocco-min) + 8px);
+  min-height: calc(var(--tocco-min) + 8px);
+  font-size: 2.4rem;
 }
 .intestazione h1 {
   margin: 0.3em 0;
@@ -231,3 +258,58 @@ img { -webkit-user-drag: none; user-select: none; }
 .pannello-grandi__azzera--conferma { background: var(--c-rosso); color: var(--c-bianco); }
 .interruttore { display: flex; align-items: center; gap: 14px; min-height: 48px; font-weight: 700; }
 .interruttore input { width: 30px; height: 30px; accent-color: var(--c-verde); flex: none; }
+
+/* ---------- Chi gioca? (menu) ---------- */
+.chi-gioca {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--spazio);
+  overflow-y: auto;
+  background: rgba(207, 232, 251, 0.95);
+}
+.chi-gioca__finestra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spazio) * 0.8);
+  width: min(640px, 100%);
+  padding: calc(var(--spazio) * 1.5);
+  border-radius: 36px;
+  background: var(--c-bianco);
+  box-shadow: var(--ombra);
+  text-align: center;
+}
+.chi-gioca h2 { margin: 0.2em 0 0; font-size: clamp(1.8rem, 5vmin, 2.6rem); font-weight: 900; }
+.chi-gioca__scelte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spazio);
+  width: 100%;
+}
+.scelta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.6em 0.4em;
+  border: 5px solid transparent;
+  border-radius: calc(var(--raggio) * 1.4);
+  background: var(--c-sfondo);
+  color: var(--c-testo);
+  font: inherit;
+  font-size: clamp(1.3rem, 3.6vmin, 1.8rem);
+  font-weight: 800;
+  box-shadow: var(--ombra);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.scelta:active { transform: scale(0.96); }
+.scelta[aria-pressed="true"] {
+  border-color: var(--c-verde);
+  background: #e3f6ea;
+}
+.scelta__faccia { font-size: clamp(3.5rem, 11vmin, 5.5rem); line-height: 1.1; }
+.chi-gioca__fatto { margin-top: calc(var(--spazio) * 0.5); }
