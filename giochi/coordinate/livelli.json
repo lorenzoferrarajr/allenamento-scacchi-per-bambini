@@ -1,0 +1,69 @@
+[
+  {
+    "tipo": "colonna",
+    "bersagli": [
+      "c",
+      "f",
+      "a",
+      "h",
+      "e"
+    ],
+    "presentazione": "colonna"
+  },
+  {
+    "tipo": "traversa",
+    "bersagli": [
+      "3",
+      "6",
+      "1",
+      "8",
+      "4"
+    ],
+    "presentazione": "traversa"
+  },
+  {
+    "tipo": "casa",
+    "bersagli": [
+      "e4",
+      "b2",
+      "g7",
+      "d5",
+      "a8"
+    ],
+    "aiuto": true,
+    "presentazione": "casa"
+  },
+  {
+    "tipo": "casa",
+    "bersagli": [
+      "c6",
+      "f3",
+      "h5",
+      "b7",
+      "d1",
+      "g2"
+    ]
+  },
+  {
+    "tipo": "nome",
+    "bersagli": [
+      "c3",
+      "f6",
+      "a1",
+      "h7",
+      "d4"
+    ],
+    "presentazione": "nome"
+  },
+  {
+    "tipo": "misto",
+    "bersagli": [
+      "e2",
+      "nome:b5",
+      "g4",
+      "nome:e7",
+      "c8",
+      "nome:h3"
+    ]
+  }
+]

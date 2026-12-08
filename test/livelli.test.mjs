@@ -52,3 +52,15 @@ test('Come si muove?: mosse minime', () => {
   assert.equal(mosseMinime({ pezzo: 'R', da: 'a1', stelle: ['a8'], altri: { a4: 'wP' } }), 3);
   assert.equal(mosseMinime({ pezzo: 'P', da: 'e2', stelle: ['e4', 'e6'] }), 3);
 });
+
+test('Dove si trova?: bersagli validi', () => {
+  const TIPI = { colonna: /^[a-h]$/, traversa: /^[1-8]$/, casa: /^[a-h][1-8]$/, nome: /^[a-h][1-8]$/, misto: /^(nome:)?[a-h][1-8]$/ };
+  const PRES = ['colonna', 'traversa', 'casa', 'nome'];
+  for (const [i, liv] of leggi('coordinate').entries()) {
+    assert.ok(TIPI[liv.tipo], `livello ${i + 1}: tipo ${liv.tipo}`);
+    assert.ok(liv.bersagli.length >= 3, `livello ${i + 1}: pochi bersagli`);
+    for (const b of liv.bersagli) assert.match(b, TIPI[liv.tipo], `livello ${i + 1}: bersaglio ${b}`);
+    assert.equal(new Set(liv.bersagli).size, liv.bersagli.length, `livello ${i + 1}: bersagli ripetuti`);
+    if (liv.presentazione) assert.ok(PRES.includes(liv.presentazione), `livello ${i + 1}: presentazione`);
+  }
+});

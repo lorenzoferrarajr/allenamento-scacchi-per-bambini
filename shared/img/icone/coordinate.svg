@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <g font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="900" font-size="20" fill="#1f2a44" text-anchor="middle">
+    <text x="12" y="38">2</text>
+    <text x="12" y="82">1</text>
+    <text x="49" y="116">A</text>
+    <text x="93" y="116">B</text>
+  </g>
+  <rect x="27" y="5" width="88" height="88" rx="10" fill="#8b5e3c"/>
+  <rect x="31" y="9" width="40" height="40" fill="#f0d9b5"/>
+  <rect x="71" y="9" width="40" height="40" fill="#b58863"/>
+  <rect x="31" y="49" width="40" height="40" fill="#b58863"/>
+  <rect x="71" y="49" width="40" height="40" fill="#f0d9b5"/>
+  <path d="M91 18l4.5 9.2 10.1 1.5-7.3 7.1 1.7 10-9-4.7-9 4.7 1.7-10-7.3-7.1 10.1-1.5z" transform="translate(0 40)" fill="#f7c531" stroke="#c99a10" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -9,6 +9,9 @@
 //   dentro un gestore di tocco (lo fa già ui.schermataInizio()).
 // ==========================================================
 
+import { impostazioni } from './impostazioni.js';
+
+const IN_BROWSER = typeof window !== 'undefined';
 let ctx = null;
 let voceItaliana = null;
 let audioCorrente = null;
@@ -19,6 +22,19 @@ function contesto() {
     if (AC) ctx = new AC();
   }
   return ctx;
+}
+
+// iPad: dopo che l'app è andata in background il contesto audio resta
+// "interrupted"/"suspended". Lo riattiviamo al primo tocco successivo.
+function riattiva() {
+  if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+}
+if (IN_BROWSER) {
+  addEventListener('pointerdown', riattiva, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) zitto();
+    else riattiva();
+  });
 }
 
 export function sbloccaAudio() {
@@ -62,6 +78,7 @@ const SUONI = {
 
 /** nome: tocco | mossa | cattura | stella | giusto | errore | vittoria */
 export function suona(nome) {
+  if (!impostazioni().suoni) return;
   SUONI[nome]?.();
 }
 
@@ -70,7 +87,7 @@ function scegliVoce() {
   const voci = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith('it'));
   return voci.find((v) => v.localService) ?? voci[0] ?? null;
 }
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+if (IN_BROWSER && 'speechSynthesis' in window) {
   voceItaliana = scegliVoce();
   speechSynthesis.addEventListener?.('voiceschanged', () => { voceItaliana = scegliVoce(); });
 }
@@ -82,6 +99,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
  */
 export function parla(testo, { file } = {}) {
   zitto();
+  if (!impostazioni().voce) return;
   if (file) {
     audioCorrente = new Audio(file);
     audioCorrente.play().catch(() => sintetizza(testo));
@@ -90,6 +108,7 @@ export function parla(testo, { file } = {}) {
   sintetizza(testo);
 }
 
+let attesaVoce = null;
 function sintetizza(testo) {
   if (!('speechSynthesis' in window) || !testo) return;
   const u = new SpeechSynthesisUtterance(testo);
@@ -97,10 +116,14 @@ function sintetizza(testo) {
   if (voceItaliana) u.voice = voceItaliana;
   u.rate = 0.9;
   u.pitch = 1.1;
-  speechSynthesis.speak(u);
+  // Chrome per Android a volte ignora una frase pronunciata subito dopo cancel():
+  // un piccolo ritardo la rende affidabile.
+  clearTimeout(attesaVoce);
+  attesaVoce = setTimeout(() => speechSynthesis.speak(u), 60);
 }
 
 export function zitto() {
+  clearTimeout(attesaVoce);
   if (audioCorrente) { audioCorrente.pause(); audioCorrente = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }

@@ -52,6 +52,12 @@ Tutti i percorsi nel progetto sono **relativi**, per funzionare sotto `/<nome-re
 Il tablet scarica la nuova versione la prima volta che apre l'app con la rete disponibile
 e la usa dall'apertura successiva.
 
+## Per i grandi
+
+Nel menu, **tenendo premuto per 2 secondi** "⚙️ Per i grandi" si apre un pannello per
+spegnere voce o effetti sonori e per azzerare le stelle. Prima di consegnare il tablet
+al bambino conviene seguire [`docs/PROVE-SU-TABLET.md`](docs/PROVE-SU-TABLET.md).
+
 ## Installare sul tablet
 
 - **iPad (Safari)**: Condividi → "Aggiungi a Home".

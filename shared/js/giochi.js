@@ -11,4 +11,5 @@ export const GIOCHI = [
   { id: 'scacco',         titolo: 'Scacco!',            icona: 'shared/img/pezzi/bK.svg',         colore: '--c-rosa',    pronto: true },
   { id: 'matto',          titolo: 'Matto in 1',         icona: 'shared/img/pezzi/bQ.svg',         colore: '--c-turchese', pronto: true },
   { id: 'mosse-speciali', titolo: 'Mosse speciali',     icona: 'shared/img/pezzi/bR.svg',         colore: '--c-blu',     pronto: true },
+  { id: 'coordinate',     titolo: 'Dove si trova?',     icona: 'shared/img/icone/coordinate.svg', colore: '--c-verde',   pronto: true },
 ];

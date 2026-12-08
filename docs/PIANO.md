@@ -118,8 +118,11 @@ Le coordinate (e4, a1…) vengono introdotte solo come gioco opzionale più avan
 
 ### Fase 5 — Rifinitura
 - Revisione audio e animazioni, prestazioni su tablet economici.
-- Test su iPad (Safari) e Android (Chrome).
-- Eventuale gioco opzionale sulle coordinate.
+  *Fatto:* audio riattivato dopo il background, voce affidabile su Chrome Android,
+  niente `backdrop-filter` (dimezzava i fotogrammi della vittoria con CPU rallentata 6×).
+- Pannello "Per i grandi" nel menu (tieni premuto): voce, suoni, azzera progressi.
+- Test su iPad (Safari) e Android (Chrome): lista in [`PROVE-SU-TABLET.md`](PROVE-SU-TABLET.md).
+- Gioco 10 "Dove si trova?" sulle coordinate (6 livelli).
 
 ## 6. Attenzioni particolari
 

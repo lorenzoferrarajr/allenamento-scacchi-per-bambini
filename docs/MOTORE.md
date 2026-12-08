@@ -99,6 +99,11 @@ Regole "libere": niente scacco, arrocco, en passant, promozione.
 `avviaGioco({ id, titolo, icona, livelli, gioca })` — ciclo scelta livello → `gioca(livello, indice)` (Promise di 1–3 stelle)
 → salvataggio → vittoria → ancora / avanti.
 
+## `impostazioni.js`
+
+`impostazioni()` → `{ voce, suoni }` scelte nel pannello "Per i grandi";
+`audio.js` le rispetta da solo (`suona` e `parla` non fanno nulla se spenti).
+
 ## `regole.js` (regole complete, con `shared/vendor/chess.js`)
 
 - `nuovaPartita(fen)` → partita chess.js (la FEN deve avere entrambi i re).

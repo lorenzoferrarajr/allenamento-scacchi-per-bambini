@@ -35,14 +35,19 @@
 
 html, body {
   margin: 0;
-  height: 100%;
+  min-height: 100%;
+}
+
+/* Sfondo sull'elemento html: copre tutta la pagina senza "background-attachment: fixed",
+   che sui tablet economici rallenta lo scorrimento. */
+html {
+  background: linear-gradient(160deg, var(--c-sfondo), var(--c-sfondo-2)) var(--c-sfondo-2);
+  min-height: 100%;
 }
 
 body {
   font-family: var(--font);
   color: var(--c-testo);
-  background: linear-gradient(160deg, var(--c-sfondo), var(--c-sfondo-2));
-  background-attachment: fixed;
 
   /* Niente zoom, selezione o menu contestuale accidentali */
   touch-action: manipulation;
@@ -170,3 +175,59 @@ img { -webkit-user-drag: none; user-select: none; }
   right: 14px;
   font-size: 1.8rem;
 }
+
+/* ---------- Per i grandi (menu) ---------- */
+.piede { display: flex; justify-content: center; padding: var(--spazio) var(--spazio) calc(var(--spazio) * 2); }
+.per-i-grandi {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: rgba(31, 42, 68, 0.6);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  touch-action: none;
+}
+.per-i-grandi small { font-weight: 600; }
+/* barra che si riempie mentre si tiene premuto */
+.per-i-grandi::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: var(--c-blu);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.per-i-grandi--carica::after { transform: scaleX(1); transition: transform 2s linear; }
+
+.pannello-grandi {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--spazio);
+  background: rgba(31, 42, 68, 0.45);
+}
+.pannello-grandi__finestra {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(520px, 100%);
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--c-bianco);
+  box-shadow: var(--ombra);
+  font-size: 1.2rem;
+}
+.pannello-grandi h2 { margin: 0; font-size: 1.8rem; }
+.pannello-grandi__nota { margin: 0; font-size: 1rem; color: rgba(31, 42, 68, 0.7); }
+.pannello-grandi .pulsante { font-size: 1.2rem; }
+.pannello-grandi__azzera { background: #fde3e4; }
+.pannello-grandi__azzera--conferma { background: var(--c-rosso); color: var(--c-bianco); }
+.interruttore { display: flex; align-items: center; gap: 14px; min-height: 48px; font-weight: 700; }
+.interruttore input { width: 30px; height: 30px; accent-color: var(--c-verde); flex: none; }

@@ -10,7 +10,7 @@
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
 // ==========================================================
 
-const VERSIONE = 'v5';
+const VERSIONE = 'v6';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
@@ -29,6 +29,7 @@ const FILE_DA_CACHARE = [
   'shared/js/audio.js',
   'shared/js/feedback.js',
   'shared/js/gioco.js',
+  'shared/js/impostazioni.js',
   'shared/js/giochi.js',
   'shared/js/livelli.js',
   'shared/js/menu.js',
@@ -40,6 +41,7 @@ const FILE_DA_CACHARE = [
   'shared/js/scacchiera.js',
   'shared/js/ui.js',
   'shared/vendor/chess.js',
+  'shared/img/icone/coordinate.svg',
   'shared/img/icone/scacchiera.svg',
   'shared/img/icone/stella.svg',
   'shared/img/pezzi/wK.svg',
@@ -94,6 +96,11 @@ const FILE_DA_CACHARE = [
   'giochi/mosse-speciali/index.html',
   'giochi/mosse-speciali/gioco.js',
   'giochi/mosse-speciali/livelli.json',
+  // Gioco 10 — Dove si trova?
+  'giochi/coordinate/index.html',
+  'giochi/coordinate/gioco.js',
+  'giochi/coordinate/stile.css',
+  'giochi/coordinate/livelli.json',
 ];
 
 const IN_SVILUPPO = ['localhost', '127.0.0.1'].includes(self.location.hostname);

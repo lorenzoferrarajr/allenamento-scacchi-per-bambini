@@ -3,7 +3,7 @@
 const COLORI = ['#3fb36b', '#3d8bfd', '#ff9b38', '#f2545b', '#9b6bf2', '#f7c531', '#f06aa8', '#22b8b0'];
 
 /** Pioggia di coriandoli su tutto lo schermo. */
-export function coriandoli(quanti = 120) {
+export function coriandoli(quanti = (navigator.hardwareConcurrency ?? 4) <= 4 ? 60 : 120) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const strato = document.createElement('div');
   strato.className = 'coriandoli';

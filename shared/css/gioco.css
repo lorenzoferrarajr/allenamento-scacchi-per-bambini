@@ -81,9 +81,8 @@
   display: grid;
   place-items: center;
   padding: var(--spazio);
-  background: rgba(207, 232, 251, 0.85);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  /* niente backdrop-filter: con i coriandoli dimezza i fotogrammi sui tablet economici */
+  background: rgba(207, 232, 251, 0.92);
 }
 
 .finestra {
