@@ -1,0 +1,65 @@
+# Giochiamo a scacchi!
+
+Giochi per insegnare gli scacchi ai bambini di 6–7 anni, da usare su tablet.
+Pagine HTML + JavaScript senza dipendenze né build, funzionanti offline (PWA).
+
+Il piano di sviluppo è in [`docs/PIANO.md`](docs/PIANO.md).
+
+## Avviare in locale
+
+Serve un server web (i moduli ES e il service worker non funzionano aprendo i file con `file://`):
+
+```sh
+python3 -m http.server 8000
+```
+
+e aprire http://localhost:8000
+
+Su `localhost` il service worker usa la strategia "prima la rete", quindi le modifiche
+si vedono subito ricaricando la pagina.
+
+### Provare su un tablet nella rete di casa
+
+Il tablet può aprire `http://<ip-del-computer>:8000` per provare l'interfaccia, ma
+**l'offline non funziona** su un indirizzo IP senza HTTPS (il browser non registra il
+service worker). Per provare l'installazione e l'offline usare la versione su GitHub Pages.
+
+## Pubblicare su GitHub Pages
+
+1. Creare il repository su GitHub e fare push del branch `main`.
+2. *Settings → Pages → Build and deployment*: Source "Deploy from a branch",
+   branch `main`, cartella `/ (root)`.
+3. Il sito sarà su `https://<utente>.github.io/<nome-repo>/`.
+
+Tutti i percorsi nel progetto sono **relativi**, per funzionare sotto `/<nome-repo>/`.
+
+### Ad ogni rilascio
+
+1. `node tools/verifica-precache.mjs` — controlla che tutti i file siano nella cache offline.
+2. Incrementare `VERSIONE` in `sw.js`.
+3. Push su `main`.
+
+Il tablet scarica la nuova versione la prima volta che apre l'app con la rete disponibile
+e la usa dall'apertura successiva.
+
+## Installare sul tablet
+
+- **iPad (Safari)**: Condividi → "Aggiungi a Home".
+- **Android (Chrome)**: menu ⋮ → "Installa app" / "Aggiungi a schermata Home".
+
+## Struttura
+
+```
+index.html            menu principale
+sw.js                 service worker (offline)
+manifest.webmanifest  dati dell'app installabile
+icons/                icone dell'app
+shared/               asset e codice condivisi da tutti i giochi
+giochi/<nome>/        un gioco per cartella
+tools/                script di supporto allo sviluppo (non pubblicati in cache)
+docs/                 documentazione
+```
+
+## Crediti
+
+Vedi [`CREDITS.md`](CREDITS.md).

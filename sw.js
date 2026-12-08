@@ -1,0 +1,94 @@
+// ==========================================================
+// Service worker: rende l'app utilizzabile offline.
+//
+// - All'installazione scarica in cache TUTTI i file elencati in FILE_DA_CACHARE.
+// - In produzione risponde dalla cache (veloce e offline).
+// - In locale (localhost) prova prima la rete, così le modifiche si vedono subito.
+//
+// IMPORTANTE: a ogni rilascio incrementare VERSIONE, altrimenti i tablet
+// continueranno a usare i file vecchi. Dopo aver aggiunto un file al progetto
+// aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
+// ==========================================================
+
+const VERSIONE = 'v1';
+const NOME_CACHE = `scacchi-${VERSIONE}`;
+
+const FILE_DA_CACHARE = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'icons/icona.svg',
+  'icons/icona-192.png',
+  'icons/icona-512.png',
+  'icons/icona-maskable-512.png',
+  'icons/apple-touch-icon.png',
+  'shared/css/base.css',
+  'shared/js/giochi.js',
+  'shared/js/menu.js',
+  'shared/js/pwa.js',
+  'shared/img/icone/scacchiera.svg',
+  'shared/img/pezzi/wK.svg',
+  'shared/img/pezzi/wQ.svg',
+  'shared/img/pezzi/wR.svg',
+  'shared/img/pezzi/wB.svg',
+  'shared/img/pezzi/wN.svg',
+  'shared/img/pezzi/wP.svg',
+  'shared/img/pezzi/bK.svg',
+  'shared/img/pezzi/bQ.svg',
+  'shared/img/pezzi/bR.svg',
+  'shared/img/pezzi/bB.svg',
+  'shared/img/pezzi/bN.svg',
+  'shared/img/pezzi/bP.svg',
+];
+
+const IN_SVILUPPO = ['localhost', '127.0.0.1'].includes(self.location.hostname);
+
+self.addEventListener('install', (evento) => {
+  evento.waitUntil(
+    caches.open(NOME_CACHE)
+      .then((cache) => cache.addAll(FILE_DA_CACHARE.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (evento) => {
+  evento.waitUntil(
+    caches.keys()
+      .then((nomi) => Promise.all(
+        nomi.filter((n) => n.startsWith('scacchi-') && n !== NOME_CACHE).map((n) => caches.delete(n))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (evento) => {
+  const richiesta = evento.request;
+  if (richiesta.method !== 'GET' || new URL(richiesta.url).origin !== self.location.origin) return;
+
+  evento.respondWith(IN_SVILUPPO ? primaRete(richiesta) : primaCache(richiesta));
+});
+
+async function primaCache(richiesta) {
+  const inCache = await caches.match(richiesta, { ignoreSearch: true });
+  if (inCache) return inCache;
+  try {
+    return await fetch(richiesta);
+  } catch {
+    // Offline e file non in cache: per le pagine mostriamo il menu.
+    if (richiesta.mode === 'navigate') return caches.match('./');
+    throw new Error('Offline e risorsa non in cache: ' + richiesta.url);
+  }
+}
+
+async function primaRete(richiesta) {
+  try {
+    const risposta = await fetch(richiesta);
+    if (risposta.ok) {
+      const cache = await caches.open(NOME_CACHE);
+      cache.put(richiesta, risposta.clone());
+    }
+    return risposta;
+  } catch {
+    return primaCache(richiesta);
+  }
+}

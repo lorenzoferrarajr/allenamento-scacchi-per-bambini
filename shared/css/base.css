@@ -1,0 +1,160 @@
+/* ==========================================================
+   Stile di base condiviso da tutti i giochi.
+   Pensato per tablet e bambini di 6–7 anni.
+   ========================================================== */
+
+:root {
+  /* Palette */
+  --c-sfondo: #e8f4fd;
+  --c-sfondo-2: #cfe8fb;
+  --c-testo: #1f2a44;
+  --c-bianco: #ffffff;
+  --c-verde: #3fb36b;
+  --c-blu: #3d8bfd;
+  --c-arancio: #ff9b38;
+  --c-rosso: #f2545b;
+  --c-viola: #9b6bf2;
+  --c-giallo: #f7c531;
+  --c-rosa: #f06aa8;
+  --c-turchese: #22b8b0;
+
+  /* Scacchiera */
+  --c-casa-chiara: #f0d9b5;
+  --c-casa-scura: #b58863;
+
+  /* Misure */
+  --tocco-min: 64px;          /* dimensione minima di ogni bersaglio touch */
+  --raggio: 20px;
+  --spazio: clamp(12px, 2.5vmin, 24px);
+  --ombra: 0 6px 0 rgba(31, 42, 68, 0.15), 0 10px 24px rgba(31, 42, 68, 0.12);
+
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--c-testo);
+  background: linear-gradient(160deg, var(--c-sfondo), var(--c-sfondo-2));
+  background-attachment: fixed;
+
+  /* Niente zoom, selezione o menu contestuale accidentali */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+
+  /* Spazio per notch e barre di sistema */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+img { -webkit-user-drag: none; user-select: none; }
+
+/* ---------- Pulsanti ---------- */
+.pulsante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: var(--tocco-min);
+  min-height: var(--tocco-min);
+  padding: 0 1.2em;
+  border: none;
+  border-radius: var(--raggio);
+  background: var(--c-bianco);
+  color: var(--c-testo);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: var(--ombra);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.pulsante:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(31, 42, 68, 0.15);
+}
+
+/* ---------- Menu principale ---------- */
+.intestazione {
+  text-align: center;
+  padding: var(--spazio) var(--spazio) 0;
+}
+.intestazione h1 {
+  margin: 0.3em 0;
+  font-size: clamp(2rem, 6vmin, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.griglia-giochi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 42vw), 1fr));
+  gap: var(--spazio);
+  padding: var(--spazio);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scheda {
+  --accento: var(--c-blu);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 200px;
+  padding: 1em;
+  border-radius: calc(var(--raggio) * 1.4);
+  background: var(--c-bianco);
+  border-bottom: 10px solid var(--accento);
+  box-shadow: var(--ombra);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.1s ease;
+}
+.scheda:active { transform: scale(0.96); }
+
+.scheda__numero {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accento);
+  color: var(--c-bianco);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.scheda__icona {
+  width: clamp(80px, 14vmin, 120px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.scheda__titolo {
+  font-size: clamp(1.2rem, 3vmin, 1.6rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.scheda--bloccata { opacity: 0.55; filter: grayscale(0.6); }
+.scheda--bloccata:active { transform: none; }
+.scheda__lucchetto {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 1.8rem;
+}
