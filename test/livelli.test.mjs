@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { tutteLeCase, coloreCasa } from '../shared/js/pezzi.js';
 import { caseDellaZona } from '../giochi/scacchiera/zone.js';
-import { mosseMinime } from '../giochi/come-si-muove/percorso.js';
+import { mosseMinime } from '../shared/js/ricerca.js';
 
 const leggi = (gioco) => JSON.parse(readFileSync(new URL(`../giochi/${gioco}/livelli.json`, import.meta.url)));
 const CASE = new Set(tutteLeCase());

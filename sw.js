@@ -10,7 +10,7 @@
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
 // ==========================================================
 
-const VERSIONE = 'v3';
+const VERSIONE = 'v4';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
@@ -23,6 +23,7 @@ const FILE_DA_CACHARE = [
   'icons/icona-maskable-512.png',
   'icons/apple-touch-icon.png',
   'shared/css/base.css',
+  'shared/css/carte.css',
   'shared/css/gioco.css',
   'shared/css/scacchiera.css',
   'shared/js/audio.js',
@@ -33,6 +34,7 @@ const FILE_DA_CACHARE = [
   'shared/js/menu.js',
   'shared/js/pezzi.js',
   'shared/js/progressi.js',
+  'shared/js/ricerca.js',
   'shared/js/pwa.js',
   'shared/js/scacchiera.js',
   'shared/js/ui.js',
@@ -63,8 +65,21 @@ const FILE_DA_CACHARE = [
   // Gioco 3 — Come si muove?
   'giochi/come-si-muove/index.html',
   'giochi/come-si-muove/gioco.js',
-  'giochi/come-si-muove/percorso.js',
   'giochi/come-si-muove/livelli.json',
+  // Gioco 4 — Mangia!
+  'giochi/mangia/index.html',
+  'giochi/mangia/gioco.js',
+  'giochi/mangia/livelli.json',
+  // Gioco 5 — Battaglia dei pedoni
+  'giochi/pedoni/index.html',
+  'giochi/pedoni/gioco.js',
+  'giochi/pedoni/motore.js',
+  'giochi/pedoni/livelli.json',
+  // Gioco 6 — Quanto vale?
+  'giochi/quanto-vale/index.html',
+  'giochi/quanto-vale/gioco.js',
+  'giochi/quanto-vale/stile.css',
+  'giochi/quanto-vale/livelli.json',
 ];
 
 const IN_SVILUPPO = ['localhost', '127.0.0.1'].includes(self.location.hostname);

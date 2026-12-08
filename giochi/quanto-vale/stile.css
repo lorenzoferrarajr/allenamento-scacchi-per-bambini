@@ -1,0 +1,69 @@
+/* Gioco 6 — Quanto vale? */
+
+.quanto-vale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spazio) * 1.5);
+  width: 100%;
+  height: 100%;
+}
+@media (orientation: portrait) {
+  .quanto-vale { flex-direction: column; }
+  .pagina-gioco { --lato: min(calc(100vw - 2 * var(--spazio)), calc(100dvh - var(--altezza-barra) - 4 * var(--spazio) - 130px)); }
+}
+@media (orientation: landscape) {
+  .quanto-vale.con-legenda { --lato: min(calc(100vw - 4 * var(--spazio) - 150px), calc(100dvh - var(--altezza-barra) - 3 * var(--spazio))); }
+}
+
+/* Legenda dei valori */
+.legenda {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--raggio);
+  background: var(--c-bianco);
+  box-shadow: var(--ombra);
+}
+@media (orientation: landscape) { .legenda { flex-direction: column; } }
+.legenda__voce { display: flex; align-items: center; gap: 6px; font-size: 1.8rem; font-weight: 900; }
+.legenda__voce img { width: 52px; height: 52px; }
+.legenda__voce span { min-width: 1.2em; text-align: center; }
+
+/* Tabella iniziale */
+.tabella-valori { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.tabella-valori figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.tabella-valori img { width: clamp(56px, 11vmin, 96px); }
+.tabella-valori figcaption { font-size: clamp(1.8rem, 5vmin, 2.6rem); font-weight: 900; color: var(--c-arancio); }
+
+/* Valore mostrato sotto la carta dopo la risposta */
+.carta__valore {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: calc(var(--lato-carta) * 0.18);
+  font-weight: 900;
+  color: var(--c-arancio);
+}
+
+/* Somma */
+.somma { display: flex; flex-direction: column; align-items: center; gap: calc(var(--spazio) * 1.5); }
+.somma__pezzi { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 28px; background: var(--c-bianco); box-shadow: var(--ombra); }
+.somma__pezzi img { width: clamp(70px, 14vmin, 130px); }
+.somma__piu { font-size: 2.5rem; font-weight: 900; opacity: 0.4; }
+.somma__risposte { display: flex; gap: calc(var(--spazio) * 1.5); }
+.numero {
+  width: clamp(90px, 15vmin, 130px);
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: var(--c-giallo);
+  color: var(--c-testo);
+  font: inherit;
+  font-size: clamp(2.6rem, 7vmin, 3.6rem);
+  font-weight: 900;
+  box-shadow: 0 6px 0 #c99a10;
+  cursor: pointer;
+}
+.numero:active { transform: translateY(4px); box-shadow: 0 2px 0 #c99a10; }
+.numero--giusto { background: var(--c-verde); color: var(--c-bianco); box-shadow: 0 6px 0 #2c8550; }

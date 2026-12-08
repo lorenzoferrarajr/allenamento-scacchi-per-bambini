@@ -5,7 +5,7 @@ import { istruzione, schermataPresentazione } from '../../shared/js/ui.js';
 import { suona } from '../../shared/js/audio.js';
 import { avviaGioco } from '../../shared/js/gioco.js';
 import { caricaLivelli } from '../../shared/js/livelli.js';
-import { mosseMinime } from './percorso.js';
+import { mosseMinime } from '../../shared/js/ricerca.js';
 
 const URL_STELLA = new URL('../../shared/img/icone/stella.svg', import.meta.url).href;
 const immagine = (codice) => new URL(`../../shared/img/pezzi/${codice}.svg`, import.meta.url).href;

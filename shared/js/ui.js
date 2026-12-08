@@ -60,6 +60,11 @@ export function istruzione(testo, { voce = testo, file } = {}) {
   parla(voce, { file });
 }
 
+/** Cambia il testo del fumetto senza leggerlo (es. "Tocca a te!"). */
+export function mostraTesto(testo) {
+  if (fumetto) fumetto.textContent = testo;
+}
+
 function sovrapposizione(html) {
   const el = document.createElement('div');
   el.className = 'sovrapposizione';
@@ -171,6 +176,28 @@ export function schermataPresentazione({ immagine, testo, voce = testo }) {
     el.querySelector('[data-azione=avanti]').addEventListener('click', () => {
       suona('tocco');
       zitto();
+      el.remove();
+      ok();
+    }, { once: true });
+  });
+}
+
+/**
+ * Schermata gentile quando un livello non è riuscito (es. partita persa).
+ * @returns {Promise<void>} al tocco di ↻
+ */
+export function schermataRiprova({ testo = 'Riprova!' } = {}) {
+  parla(testo);
+  const el = sovrapposizione(`
+    <div class="finestra__emoji" aria-hidden="true">💪</div>
+    <h1 class="finestra__titolo">${testo}</h1>
+    <div class="finestra__pulsanti">
+      <button class="pulsante pulsante--grande pulsante--verde" type="button" aria-label="Riprova">↻</button>
+    </div>
+  `);
+  return new Promise((ok) => {
+    el.querySelector('button').addEventListener('click', () => {
+      suona('tocco');
       el.remove();
       ok();
     }, { once: true });

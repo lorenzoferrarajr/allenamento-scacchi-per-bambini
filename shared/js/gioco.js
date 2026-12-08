@@ -5,11 +5,12 @@
 //   avviaGioco({
 //     id: 'mio-gioco', titolo: 'Il mio gioco', icona: '...svg',
 //     livelli,                               // array (es. da livelli.json)
-//     gioca: async (livello, indice) => 3,   // restituisce le stelle (1–3)
+//     gioca: async (livello, indice) => 3,   // stelle 1–3; 0 = non riuscito (si riprova)
+//                                            // oppure { stelle, testo } per una frase su misura
 //   });
 // ==========================================================
 
-import { creaBarra, schermataLivelli, schermataVittoria, numeroLivello } from './ui.js';
+import { creaBarra, schermataLivelli, schermataVittoria, schermataRiprova, numeroLivello } from './ui.js';
 import { salvaLivello } from './progressi.js';
 
 const FRASI = {
@@ -25,9 +26,14 @@ export async function avviaGioco({ id, titolo, icona, livelli, gioca }) {
   let n = await scegli();
   for (;;) {
     numeroLivello(n);
-    const stelle = await gioca(livelli[n], n);
+    const esito = await gioca(livelli[n], n);
+    const { stelle, testo } = typeof esito === 'number' ? { stelle: esito } : esito;
+    if (!stelle) {
+      await schermataRiprova({ testo });
+      continue;
+    }
     salvaLivello(id, n, stelle);
-    const scelta = await schermataVittoria({ stelle, testo: aCaso(FRASI[stelle]) });
+    const scelta = await schermataVittoria({ stelle, testo: testo ?? aCaso(FRASI[stelle]) });
     if (scelta === 'avanti') n = n + 1 < livelli.length ? n + 1 : await scegli();
   }
 }

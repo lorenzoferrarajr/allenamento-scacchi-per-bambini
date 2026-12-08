@@ -149,10 +149,19 @@ export function caseAttaccate(da, pezzi) {
   return [casa(c - 1, r + avanti), casa(c + 1, r + avanti)].filter(Boolean);
 }
 
+/** Case dei pezzi del colore `daColore` che attaccano (o difendono) la casa. */
+export function attaccanti(nomeCasa, daColore, pezzi) {
+  const elenco = [];
+  for (const [da, codice] of pezzi) {
+    if (colore(codice) === daColore && caseAttaccate(da, pezzi).includes(nomeCasa)) elenco.push(da);
+  }
+  return elenco;
+}
+
 /** La casa è attaccata da almeno un pezzo del colore `daColore`? */
 export function eAttaccata(nomeCasa, daColore, pezzi) {
-  for (const [da, codice] of pezzi) {
-    if (colore(codice) === daColore && caseAttaccate(da, pezzi).includes(nomeCasa)) return true;
-  }
-  return false;
+  return attaccanti(nomeCasa, daColore, pezzi).length > 0;
 }
+
+/** Valore dei pezzi in punti (il re non ha prezzo). */
+export const VALORI = { P: 1, N: 3, B: 3, R: 5, Q: 9 };

@@ -44,7 +44,10 @@ avviaGioco({ id: 'mio-gioco', titolo: 'Il mio gioco', icona: '…svg', livelli: 
 ```
 
 Esempi completi: `giochi/scacchiera/` (tocchi sulle case), `giochi/pezzi/` (carte, senza scacchiera),
-`giochi/come-si-muove/` (mosse dei pezzi).
+`giochi/come-si-muove/` (mosse dei pezzi), `giochi/pedoni/` (partita contro il computer, può finire con "Riprova").
+
+`gioca` può restituire un numero di stelle oppure `{ stelle, testo }`; con 0 stelle si mostra "Riprova" e si rigioca.
+Le carte grandi da toccare stanno in `shared/css/carte.css`.
 
 Ricordarsi poi di: aggiungere i file in `sw.js` (`npm run verifica`), mettere `pronto: true` in `shared/js/giochi.js`.
 
@@ -84,7 +87,7 @@ Classe per oggetti animati: `oggetto--fluttua`.
 Case `'a1'`…`'h8'`, codici `'wK'`, `'bP'`…, posizioni come `Map casa → codice`.
 
 `leggiFen`, `scriviFen`, `POSIZIONE_INIZIALE`, `caseRaggiungibili(da, pezzi)` → `[{casa, cattura}]`,
-`caseAttaccate(da, pezzi)`, `eAttaccata(casa, daColore, pezzi)`, `coloreCasa(casa)` → `'chiara'|'scura'`,
+`caseAttaccate(da, pezzi)`, `attaccanti(casa, daColore, pezzi)`, `eAttaccata(casa, daColore, pezzi)`, `VALORI`, `coloreCasa(casa)` → `'chiara'|'scura'`,
 `casa(c, r)`, `coordinate(casa)`, `tutteLeCase()`, `NOMI`, `nomeConArticolo(tipo)`, `colore`, `tipo`, `avversario`.
 
 Regole "libere": niente scacco, arrocco, en passant, promozione.
@@ -94,11 +97,18 @@ Regole "libere": niente scacco, arrocco, en passant, promozione.
 `avviaGioco({ id, titolo, icona, livelli, gioca })` — ciclo scelta livello → `gioca(livello, indice)` (Promise di 1–3 stelle)
 → salvataggio → vittoria → ancora / avanti.
 
+## `ricerca.js`
+
+`mosseMinime({ pezzo, da, stelle?, nemici?, altri? })` — mosse minime di un pezzo bianco per raccogliere le stelle
+e/o mangiare i pezzi neri fermi (`Infinity` se impossibile). Usata per le stelle di "Come si muove?" e "Mangia!".
+
 ## `ui.js`
 
 - `creaBarra()` — barra con 🏠 menu, numero del livello, fumetto, 🔊 riascolta.
 - `numeroLivello(n)` — mostra il numero del livello (n da 0).
 - `schermataLivelli({titolo, icona, gioco, totale})` → Promise dell'indice scelto (sblocca l'audio).
+- `mostraTesto(testo)` — cambia il fumetto senza voce (es. "Tocca a te!").
+- `schermataRiprova({testo})` → Promise al tocco di ↻ (usata da `avviaGioco` quando `gioca` restituisce 0 stelle).
 - `schermataPresentazione({immagine, testo, voce})` → Promise al tocco di ▶ (per presentare un pezzo o una regola).
 - `istruzione(testo, {voce?, file?})` — mostra e legge l'istruzione.
 - `schermataInizio({titolo, icona})` → Promise al tocco (sblocca l'audio su iPad).

@@ -1,0 +1,31 @@
+[
+  {
+    "fen": "8/7p/8/8/8/8/P7/8",
+    "forza": 0,
+    "intro": true
+  },
+  {
+    "fen": "8/3p4/8/8/8/8/4P3/8",
+    "forza": 1
+  },
+  {
+    "fen": "8/ppp5/8/8/8/8/5PPP/8",
+    "forza": 1
+  },
+  {
+    "fen": "8/ppp5/8/8/8/8/PPP5/8",
+    "forza": 1
+  },
+  {
+    "fen": "8/pppp4/8/8/8/8/PPPP4/8",
+    "forza": 2
+  },
+  {
+    "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8",
+    "forza": 2
+  },
+  {
+    "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8",
+    "forza": 3
+  }
+]
