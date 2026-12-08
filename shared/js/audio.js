@@ -70,7 +70,7 @@ function scegliVoce() {
   const voci = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith('it'));
   return voci.find((v) => v.localService) ?? voci[0] ?? null;
 }
-if ('speechSynthesis' in window) {
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   voceItaliana = scegliVoce();
   speechSynthesis.addEventListener?.('voiceschanged', () => { voceItaliana = scegliVoce(); });
 }

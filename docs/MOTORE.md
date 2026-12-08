@@ -79,7 +79,9 @@ Metodi principali: `posizione(fen)`, `mappa()`, `fen()`, `pezzoIn(casa)`, `metti
 `segna(case, classe)` / `togliSegni(classe?)`, `aggiungiOggetto(casa, html, classe)` / `togliOggetto(casa)` /
 `oggettoIn(casa)` / `togliOggetti()`, `seleziona(casa)` / `deseleziona()`, `scuoti(casa)`, `elementoCasa(casa)`.
 
-Classi per `segna`: `selezionata`, `possibile`, `cattura`, `sopra`, `ultima`, `giusta`, `sbagliata`, `evidenziata`, `scia`.
+Classi per `segna`: `selezionata`, `possibile`, `cattura`, `sopra`, `ultima`, `giusta`, `sbagliata`, `evidenziata`, `scia`, `scacco`.
+
+Dopo una mossa rifiutata il pezzo viene deselezionato: il tocco successivo lo riseleziona.
 Classe per oggetti animati: `oggetto--fluttua`.
 
 ## `pezzi.js`
@@ -96,6 +98,17 @@ Regole "libere": niente scacco, arrocco, en passant, promozione.
 
 `avviaGioco({ id, titolo, icona, livelli, gioca })` — ciclo scelta livello → `gioca(livello, indice)` (Promise di 1–3 stelle)
 → salvataggio → vittoria → ancora / avanti.
+
+## `regole.js` (regole complete, con `shared/vendor/chess.js`)
+
+- `nuovaPartita(fen)` → partita chess.js (la FEN deve avere entrambi i re).
+- `risolviPosizioni({ sc, posizioni, testi, accetta, selezionabile?, suggerimento?, illegale?, aiuto? })` → Promise di stelle.
+  Serie di posizioni "trova la mossa giusta": solo mosse legali, `accetta(m)` restituisce `true` o la frase da dire;
+  `posizioni[i].prima` (es. `'d7d5'`) viene giocata in automatico prima del turno del bambino.
+  Esempi: `giochi/scacco/`, `giochi/matto/`, `giochi/mosse-speciali/`.
+- `giocaMossa(sc, partita, mossa)` — gioca e anima una mossa (anche arrocco, en passant, promozione).
+- `completaMossa(sc, m)` — dopo l'animazione del pezzo: torre dell'arrocco, pedone preso en passant, promozione.
+- `segnaScacco(sc, partita)`, `casaDelRe(partita, colore)`, `daLan('e7e8q')`.
 
 ## `ricerca.js`
 

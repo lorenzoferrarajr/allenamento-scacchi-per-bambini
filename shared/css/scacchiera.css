@@ -34,6 +34,7 @@
 .casa--ultima::after      { background: rgba(155, 199, 0, 0.35); }
 .casa--evidenziata::after { background: rgba(61, 139, 253, 0.45); }
 .casa--selezionata::after { background: rgba(255, 221, 0, 0.55); }
+.casa--scacco::after      { background: radial-gradient(circle, rgba(242, 40, 40, 0.95) 0%, rgba(242, 40, 40, 0.55) 45%, rgba(242, 40, 40, 0) 75%); }
 .casa--scia::after        { background: rgba(255, 155, 56, 0.6); transition: background 0.3s; }
 .casa--giusta::after      { background: rgba(63, 179, 107, 0.65); }
 .casa--sbagliata::after   { background: rgba(242, 84, 91, 0.6); }

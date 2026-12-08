@@ -12,6 +12,7 @@ const ESCLUSI = new Set([
   '.git', '.github', '.gitignore', '.nojekyll', '.playwright-cli', 'node_modules',
   'docs', 'tools', 'test', 'dev', 'README.md', 'CREDITS.md', 'sw.js',
   'package.json', 'package-lock.json', 'icons/icona-maskable.svg',
+  'shared/vendor/chess.js.LICENSE',
 ]);
 
 function elenca(cartella) {

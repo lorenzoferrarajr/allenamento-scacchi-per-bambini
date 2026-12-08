@@ -10,7 +10,7 @@
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
 // ==========================================================
 
-const VERSIONE = 'v4';
+const VERSIONE = 'v5';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
@@ -34,10 +34,12 @@ const FILE_DA_CACHARE = [
   'shared/js/menu.js',
   'shared/js/pezzi.js',
   'shared/js/progressi.js',
+  'shared/js/regole.js',
   'shared/js/ricerca.js',
   'shared/js/pwa.js',
   'shared/js/scacchiera.js',
   'shared/js/ui.js',
+  'shared/vendor/chess.js',
   'shared/img/icone/scacchiera.svg',
   'shared/img/icone/stella.svg',
   'shared/img/pezzi/wK.svg',
@@ -80,6 +82,18 @@ const FILE_DA_CACHARE = [
   'giochi/quanto-vale/gioco.js',
   'giochi/quanto-vale/stile.css',
   'giochi/quanto-vale/livelli.json',
+  // Gioco 7 — Scacco!
+  'giochi/scacco/index.html',
+  'giochi/scacco/gioco.js',
+  'giochi/scacco/livelli.json',
+  // Gioco 8 — Matto in 1
+  'giochi/matto/index.html',
+  'giochi/matto/gioco.js',
+  'giochi/matto/livelli.json',
+  // Gioco 9 — Mosse speciali
+  'giochi/mosse-speciali/index.html',
+  'giochi/mosse-speciali/gioco.js',
+  'giochi/mosse-speciali/livelli.json',
 ];
 
 const IN_SVILUPPO = ['localhost', '127.0.0.1'].includes(self.location.hostname);
@@ -128,7 +142,8 @@ async function primaCache(richiesta) {
 
 async function primaRete(richiesta) {
   try {
-    const risposta = await fetch(richiesta);
+    // no-cache: in sviluppo si vuole sempre la versione aggiornata dei file
+    const risposta = await fetch(richiesta.url, { cache: 'no-cache', credentials: 'same-origin' });
     if (risposta.ok) {
       const cache = await caches.open(NOME_CACHE);
       cache.put(richiesta, risposta.clone());

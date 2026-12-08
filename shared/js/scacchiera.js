@@ -406,6 +406,7 @@ export class Scacchiera {
 
     if (!ok) {
       this._posiziona(p.el, da);
+      this.deseleziona(); // il prossimo tocco sul pezzo lo riseleziona
       this.occupata = false;
       this.opz.suRifiuto?.(mossa, this, { valida });
       await attendi(this.opz.durata);
