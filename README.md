@@ -1,5 +1,7 @@
 # Giochiamo a scacchi!
 
+**Prova online:** https://lorenzoferrarajr.github.io/allenamento-scacchi-per-bambini/
+
 Giochi per insegnare gli scacchi ai bambini di 6–7 anni, da usare su tablet.
 Pagine HTML + JavaScript senza dipendenze né build, funzionanti offline (PWA).
 
