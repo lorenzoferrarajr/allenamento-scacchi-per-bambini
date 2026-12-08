@@ -116,6 +116,7 @@
 .finestra__immagine { width: clamp(140px, 30vmin, 260px); filter: drop-shadow(0 6px 8px rgba(31, 42, 68, 0.2)); }
 .finestra__intestazione { display: flex; align-items: center; gap: var(--spazio); }
 .finestra__icona--piccola { width: clamp(60px, 10vmin, 90px); }
+.finestra__casa { text-decoration: none; }
 
 /* ---------- Scelta del livello ---------- */
 .finestra--livelli {

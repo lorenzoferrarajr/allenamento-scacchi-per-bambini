@@ -140,6 +140,7 @@ export function schermataLivelli({ titolo, icona, gioco, totale }) {
   }).join('');
   const el = sovrapposizione(`
     <div class="finestra__intestazione">
+      <a class="pulsante pulsante--tondo finestra__casa" href="${URL_MENU}" aria-label="Torna al menu">🏠</a>
       ${icona ? `<img class="finestra__icona finestra__icona--piccola" src="${icona}" alt="">` : ''}
       <h1 class="finestra__titolo">${titolo}</h1>
     </div>
@@ -147,6 +148,7 @@ export function schermataLivelli({ titolo, icona, gioco, totale }) {
   `);
   el.querySelector('.finestra').classList.add('finestra--livelli');
   el.querySelector('.bolla-livello--prossimo')?.scrollIntoView({ block: 'center' });
+  el.querySelector('.finestra__casa').addEventListener('click', () => zitto());
   return new Promise((ok) => {
     el.querySelectorAll('.bolla-livello:not([disabled])').forEach((b) => b.addEventListener('click', () => {
       sbloccaAudio();

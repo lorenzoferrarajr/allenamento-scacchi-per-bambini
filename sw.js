@@ -10,7 +10,7 @@
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
 // ==========================================================
 
-const VERSIONE = 'v6';
+const VERSIONE = 'v7';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
