@@ -46,6 +46,7 @@ Opzioni del costruttore:
 | `coordinate` | `false` | lettere e numeri sui bordi |
 | `interattiva` | `true` | i pezzi si possono muovere |
 | `mostraMosse` | `true` | pallini sulle case raggiungibili del pezzo selezionato |
+| `cavalloAElle` | `true` | il cavallo si sposta disegnando la L (prima 2 case, poi 1); non quando è trascinato |
 | `colori` | `['w']` | colori che il bambino può muovere |
 | `mossePossibili(da, sc)` | movimenti di `pezzi.js` | array di case consentite, o `null` = qualunque casa |
 | `puoSelezionare(casa, codice, sc)` | — | sostituisce `colori` |
@@ -58,7 +59,7 @@ Opzioni del costruttore:
 `mossa` = `{ da, a, pezzo, cattura }` (`cattura` è il codice del pezzo catturato o `null`).
 
 Metodi principali: `posizione(fen)`, `mappa()`, `fen()`, `pezzoIn(casa)`, `metti(casa, codice)`, `togli(casa)`,
-`muovi(da, a)` (async, non controlla regole), `gira()`, `mostraCoordinate(bool)`,
+`muovi(da, a, {diretto?})` (async, non controlla regole), `gira()`, `mostraCoordinate(bool)`,
 `segna(case, classe)` / `togliSegni(classe?)`, `aggiungiOggetto(casa, html, classe)` / `togliOggetto(casa)` /
 `oggettoIn(casa)` / `togliOggetti()`, `seleziona(casa)` / `deseleziona()`, `scuoti(casa)`, `elementoCasa(casa)`.
 

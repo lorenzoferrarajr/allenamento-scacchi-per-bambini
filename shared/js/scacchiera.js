@@ -17,7 +17,7 @@
 // Vedi docs/MOTORE.md per l'elenco completo delle opzioni.
 // ==========================================================
 
-import { COLONNE, leggiFen, scriviFen, caseRaggiungibili, nomeConArticolo, tipo } from './pezzi.js';
+import { COLONNE, leggiFen, scriviFen, caseRaggiungibili, nomeConArticolo, tipo, casa, coordinate } from './pezzi.js';
 
 const URL_PEZZI = new URL('../img/pezzi/', import.meta.url);
 const SOGLIA_TRASCINAMENTO = 8; // px prima che un tocco diventi trascinamento
@@ -34,6 +34,7 @@ export class Scacchiera {
       mostraMosse: true,      // evidenzia le case raggiungibili del pezzo selezionato
       colori: ['w'],          // colori dei pezzi che il bambino può muovere
       durata: 250,            // ms delle animazioni
+      cavalloAElle: true,     // il cavallo si muove disegnando la L (prima 2 case, poi 1)
       // (casa, scacchiera) → array di case consentite, oppure null = qualunque casa
       mossePossibili: (da, sc) => caseRaggiungibili(da, sc.mappa()).map((m) => m.casa),
       puoSelezionare: null,   // (casa, codice, sc) → boolean; sostituisce "colori"
@@ -108,23 +109,32 @@ export class Scacchiera {
     const p = this.pezzi.get(c);
     if (!p) return;
     this.pezzi.delete(c);
-    if (!animazione) { p.el.remove(); return; }
-    p.el.classList.add('pezzo--esce');
-    setTimeout(() => p.el.remove(), this.opz.durata);
+    this._eliminaPezzo(p.el, animazione);
   }
 
-  /** Sposta un pezzo (con eventuale cattura). Non controlla le regole. */
-  async muovi(da, a, { animazione = true } = {}) {
+  /**
+   * Sposta un pezzo (con eventuale cattura). Non controlla le regole.
+   * diretto: true = niente percorso a L per il cavallo (es. dopo un trascinamento).
+   */
+  async muovi(da, a, { animazione = true, diretto = false } = {}) {
     const p = this.pezzi.get(da);
     if (!p || da === a) return;
-    if (this.pezzi.has(a)) this.togli(a);
+    const catturato = this.pezzi.get(a);
     this.pezzi.delete(da);
     this.pezzi.set(a, p);
-    if (!animazione) { this._posizionaSubito(p.el, a); return; }
+    if (!animazione) {
+      if (catturato) this._eliminaPezzo(catturato.el, false);
+      this._posizionaSubito(p.el, a);
+      return;
+    }
+    const tappe = !diretto && this.opz.cavalloAElle && tipo(p.codice) === 'N' ? this._percorsoCavallo(da, a) : [a];
     p.el.classList.add('pezzo--in-movimento');
-    this._posiziona(p.el, a);
-    await attendi(this.opz.durata);
+    for (const tappa of tappe) {
+      this._posiziona(p.el, tappa);
+      await attendi(this.opz.durata);
+    }
     p.el.classList.remove('pezzo--in-movimento');
+    if (catturato) this._eliminaPezzo(catturato.el, true); // viene "mangiato" quando l'altro arriva
   }
 
   /** Gira la scacchiera. */
@@ -253,6 +263,21 @@ export class Scacchiera {
     el.style.transform = `translate(${col * 100}%, ${riga * 100}%)`;
   }
 
+  /** Case toccate dal cavallo: prima il tratto lungo (2 case), poi quello corto. */
+  _percorsoCavallo(da, a) {
+    const p = coordinate(da), q = coordinate(a);
+    const dc = q.c - p.c, dr = q.r - p.r;
+    if (Math.abs(dc * dr) !== 2) return [a]; // non è un salto a L
+    const angolo = Math.abs(dc) === 2 ? casa(q.c, p.r) : casa(p.c, q.r);
+    return [angolo, a];
+  }
+
+  _eliminaPezzo(el, animazione) {
+    if (!animazione) { el.remove(); return; }
+    el.classList.add('pezzo--esce');
+    setTimeout(() => el.remove(), this.opz.durata);
+  }
+
   _posizionaSubito(el, c) {
     el.style.transition = 'none';
     this._posiziona(el, c);
@@ -323,7 +348,7 @@ export class Scacchiera {
       p.el.classList.remove('pezzo--trascinato');
       const lato = pr.rect.width / 8;
       const a = this._casaDaPunto(e.clientX, e.clientY - lato * SOLLEVAMENTO, pr.rect);
-      if (a && a !== da) this._tenta(da, a);
+      if (a && a !== da) this._tenta(da, a, { trascinato: true });
       else this._posiziona(p.el, da); // torna al suo posto
       return;
     }
@@ -350,7 +375,7 @@ export class Scacchiera {
     }
   }
 
-  async _tenta(da, a) {
+  async _tenta(da, a, { trascinato = false } = {}) {
     const p = this.pezzi.get(da);
     if (!p) return;
     const mossa = { da, a, pezzo: p.codice, cattura: this.pezzoIn(a) };
@@ -370,7 +395,7 @@ export class Scacchiera {
     }
 
     this.deseleziona();
-    await this.muovi(da, a);
+    await this.muovi(da, a, { diretto: trascinato });
     this.occupata = false;
     this.opz.dopoMossa?.(mossa, this);
   }
