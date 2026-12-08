@@ -1,0 +1,135 @@
+/* ==========================================================
+   Layout comune delle pagine di gioco.
+   Struttura: <body class="pagina-gioco"> [barra] <main class="area-gioco">…</main>
+   ========================================================== */
+
+.pagina-gioco {
+  --altezza-barra: calc(var(--tocco-min) + 20px);
+  /* lato della scacchiera: il massimo che entra nello schermo */
+  --lato: min(
+    calc(100vw - 2 * var(--spazio) - env(safe-area-inset-left) - env(safe-area-inset-right)),
+    calc(100dvh - var(--altezza-barra) - 3 * var(--spazio) - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+  );
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio);
+  min-height: var(--altezza-barra);
+  padding: 10px var(--spazio);
+}
+
+.pulsante--tondo {
+  padding: 0;
+  width: var(--tocco-min);
+  border-radius: 50%;
+  font-size: 2rem;
+  flex: none;
+}
+
+.fumetto {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: var(--tocco-min);
+  padding: 0.3em 0.9em;
+  border-radius: var(--raggio);
+  background: var(--c-bianco);
+  box-shadow: var(--ombra);
+  font-size: clamp(1.2rem, 3.2vmin, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.fumetto:empty { visibility: hidden; }
+.fumetto--nuovo { animation: fumetto-nuovo 0.35s cubic-bezier(.3, 1.6, .6, 1); }
+@keyframes fumetto-nuovo { from { transform: scale(0.9); opacity: 0.4; } }
+
+.area-gioco {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spazio);
+  padding: var(--spazio);
+}
+
+/* ---------- Finestre sovrapposte ---------- */
+.sovrapposizione {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--spazio);
+  background: rgba(207, 232, 251, 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.finestra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spazio) * 1.2);
+  padding: calc(var(--spazio) * 2) calc(var(--spazio) * 3);
+  border-radius: 36px;
+  background: var(--c-bianco);
+  box-shadow: var(--ombra);
+  text-align: center;
+  animation: finestra-entra 0.45s cubic-bezier(.3, 1.5, .6, 1);
+}
+@keyframes finestra-entra { from { transform: scale(0.6); opacity: 0; } }
+
+.finestra__icona { width: clamp(100px, 20vmin, 160px); }
+.finestra__titolo { margin: 0; font-size: clamp(2rem, 6vmin, 3.2rem); font-weight: 900; }
+.finestra__pulsanti { display: flex; gap: calc(var(--spazio) * 2); }
+
+.pulsante--grande {
+  width: clamp(96px, 16vmin, 130px);
+  height: clamp(96px, 16vmin, 130px);
+  padding: 0;
+  border-radius: 50%;
+  font-size: clamp(2.5rem, 7vmin, 3.5rem);
+}
+.pulsante--verde { background: var(--c-verde); color: var(--c-bianco); }
+
+.stelle-vittoria { display: flex; align-items: flex-end; gap: 8px; }
+.stella-vittoria {
+  width: clamp(70px, 13vmin, 110px);
+  animation: stella-compare 0.5s cubic-bezier(.3, 1.8, .6, 1) backwards;
+}
+.stella-vittoria:nth-child(2) { width: clamp(90px, 17vmin, 140px); animation-delay: 0.25s; }
+.stella-vittoria:nth-child(3) { animation-delay: 0.5s; }
+.stella-vittoria--spenta { filter: grayscale(1); opacity: 0.3; }
+@keyframes stella-compare { from { transform: scale(0) rotate(-90deg); } }
+
+/* ---------- Effetti (feedback.js) ---------- */
+.coriandoli { position: fixed; inset: 0; z-index: 200; pointer-events: none; overflow: hidden; }
+.coriandoli i {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  border-radius: 3px;
+  animation: cade linear forwards;
+}
+@keyframes cade {
+  to { transform: translate(var(--deriva), 110vh) rotate(var(--giro)); }
+}
+
+.scuoti { animation: scuoti 0.45s ease; }
+@keyframes scuoti {
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(3px); }
+}
+
+.pulsa { animation: pulsa 0.7s ease; }
+@keyframes pulsa { 50% { transform: scale(1.15); } }

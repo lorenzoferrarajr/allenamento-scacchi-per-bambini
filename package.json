@@ -1,0 +1,11 @@
+{
+  "name": "allenamento-scacchi-per-bambini",
+  "private": true,
+  "type": "module",
+  "description": "Giochi per insegnare gli scacchi ai bambini (nessuna dipendenza: npm serve solo per gli script).",
+  "scripts": {
+    "test": "node --test test/",
+    "verifica": "node tools/verifica-precache.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}

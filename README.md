@@ -18,6 +18,16 @@ e aprire http://localhost:8000
 Su `localhost` il service worker usa la strategia "prima la rete", quindi le modifiche
 si vedono subito ricaricando la pagina.
 
+Pagina di prova del motore condiviso: http://localhost:8000/dev/prova-scacchiera.html
+(documentazione in [`docs/MOTORE.md`](docs/MOTORE.md)).
+
+### Test
+
+```sh
+npm test          # logica dei pezzi (node --test, nessuna dipendenza da installare)
+npm run verifica  # tutti i file sono nella cache offline?
+```
+
 ### Provare su un tablet nella rete di casa
 
 Il tablet può aprire `http://<ip-del-computer>:8000` per provare l'interfaccia, ma
@@ -57,6 +67,8 @@ icons/                icone dell'app
 shared/               asset e codice condivisi da tutti i giochi
 giochi/<nome>/        un gioco per cartella
 tools/                script di supporto allo sviluppo (non pubblicati in cache)
+dev/                  pagine di prova (non pubblicate in cache)
+test/                 test automatici
 docs/                 documentazione
 ```
 

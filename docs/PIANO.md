@@ -20,7 +20,7 @@
 | Aggiornamenti | Versione nella cache del service worker (`CACHE_VERSION`) | A ogni rilascio si incrementa → il tablet scarica la nuova versione |
 | Input | Pointer Events | Un'unica API per touch, mouse, penna |
 | Pezzi | SVG classici "cburnett" (CC BY-SA 3.0, Wikimedia Commons) | Stile classico, nitidi a ogni dimensione; attribuzione in `CREDITS.md` |
-| Regole | Modulo proprio per i movimenti base; `chess.js` (BSD-2) incluso in `shared/vendor/` per scacco/matto | Nessuna dipendenza da CDN (serve l'offline) |
+| Regole | Modulo proprio per i movimenti base (`pezzi.js`); `chess.js` (BSD-2) incluso in `shared/vendor/` per scacco/matto (`regole.js`) | Nessuna dipendenza da CDN (serve l'offline) |
 | Audio/voce | File audio registrati (mp3/ogg) nella cache; `speechSynthesis` it-IT solo come ripiego | Le voci di sistema offline non sono garantite su tutti i tablet |
 | Progressi | `localStorage` | Un solo bambino, nessun account, nessun dato in rete |
 | Test | Playwright con emulazione touch e viewport tablet (es. iPad 1024×768) + prova su tablet reale | |
@@ -37,13 +37,13 @@
 ├── shared/
 │   ├── css/base.css          ← palette, dimensioni touch, animazioni
 │   ├── js/
-│   │   ├── board.js          ← scacchiera: rendering, tocco/trascinamento, evidenziazioni
-│   │   ├── pieces.js         ← movimenti dei pezzi su scacchiera "libera"
-│   │   ├── rules.js          ← wrapper di chess.js (scacco, matto, mosse legali)
-│   │   ├── levels.js         ← caricamento livelli da JSON (posizioni in FEN)
+│   │   ├── scacchiera.js     ← scacchiera: rendering, tocco/trascinamento, evidenziazioni
+│   │   ├── pezzi.js          ← movimenti dei pezzi su scacchiera "libera"
+│   │   ├── regole.js         ← wrapper di chess.js (scacco, matto, mosse legali)
+│   │   ├── livelli.js        ← caricamento livelli da JSON (posizioni in FEN)
 │   │   ├── audio.js          ← suoni ed istruzioni vocali
 │   │   ├── feedback.js       ← stelle, coriandoli, animazioni di errore "gentile"
-│   │   ├── progress.js       ← stelle e livelli sbloccati
+│   │   ├── progressi.js      ← stelle e livelli sbloccati
 │   │   └── ui.js             ← pulsanti, schermata di vittoria, "torna al menu"
 │   ├── vendor/chess.js
 │   ├── img/pieces/*.svg
@@ -97,11 +97,11 @@ Le coordinate (e4, a1…) vengono introdotte solo come gioco opzionale più avan
 - ✅ *Criterio di completamento*: l'app installata sul tablet si apre in modalità aereo.
 
 ### Fase 1 — Motore condiviso
-- `board.js`: scacchiera responsiva, posizionamento pezzi da FEN, tocco + trascinamento, evidenziazioni, animazioni.
-- `pieces.js`: case raggiungibili da ogni pezzo (senza regole di scacco).
-- `audio.js`, `feedback.js`, `progress.js`, `ui.js`, `levels.js`.
+- `scacchiera.js`: scacchiera responsiva, posizionamento pezzi da FEN, tocco + trascinamento, evidenziazioni, animazioni.
+- `pezzi.js`: case raggiungibili da ogni pezzo (senza regole di scacco).
+- `audio.js`, `feedback.js`, `progressi.js`, `ui.js`, `livelli.js`.
 - Pagina di prova interna (`dev/prova-scacchiera.html`).
-- Test Playwright di base (tocco, trascinamento, offline).
+- Test automatici della logica dei pezzi (`npm test`); tocco, trascinamento e offline verificati con Playwright.
 
 ### Fase 2 — Primi giochi + prova sul campo
 - Giochi 1, 2, 3.
@@ -112,7 +112,7 @@ Le coordinate (e4, a1…) vengono introdotte solo come gioco opzionale più avan
 - Giochi 4, 5, 6 (servono attacchi/case protette e un avversario semplice).
 
 ### Fase 4 — Regole complete
-- Integrazione `chess.js` in `rules.js`.
+- Integrazione `chess.js` in `regole.js`.
 - Giochi 7, 8, 9.
 - Formato livelli JSON con FEN per aggiungere facilmente nuovi problemi.
 

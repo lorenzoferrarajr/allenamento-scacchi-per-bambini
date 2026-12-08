@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Prova scacchiera (sviluppo)</title>
+  <link rel="icon" href="../icons/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/gioco.css">
+  <link rel="stylesheet" href="../shared/css/scacchiera.css">
+  <style>
+    /* Pannello comandi solo per lo sviluppo */
+    .pagina-gioco { --lato: min(calc(100vw - 2 * var(--spazio)), calc(100dvh - var(--altezza-barra) - 160px)); }
+    .area-gioco { flex-direction: column; }
+    .comandi { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .comandi .pulsante { font-size: 1.1rem; min-height: 52px; }
+    .stato { font-family: ui-monospace, monospace; font-size: 0.9rem; opacity: 0.7; min-height: 1.2em; }
+  </style>
+</head>
+<body class="pagina-gioco">
+  <main class="area-gioco">
+    <div id="tavolo"></div>
+    <div class="comandi">
+      <button class="pulsante" data-azione="libero">Gioco libero</button>
+      <button class="pulsante" data-azione="stelle-R">⭐ Torre</button>
+      <button class="pulsante" data-azione="stelle-B">⭐ Alfiere</button>
+      <button class="pulsante" data-azione="stelle-N">⭐ Cavallo</button>
+      <button class="pulsante" data-azione="gira">↕ Gira</button>
+      <button class="pulsante" data-azione="coord">a1 Coordinate</button>
+      <button class="pulsante" data-azione="vittoria">🏆 Vittoria</button>
+    </div>
+    <div class="stato" id="stato"></div>
+  </main>
+  <script type="module" src="prova.js"></script>
+</body>
+</html>

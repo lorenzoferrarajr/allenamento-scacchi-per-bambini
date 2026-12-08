@@ -10,7 +10,7 @@
 // aggiungerlo anche qui (lo controlla: node tools/verifica-precache.mjs).
 // ==========================================================
 
-const VERSIONE = 'v1';
+const VERSIONE = 'v2';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [
@@ -23,10 +23,20 @@ const FILE_DA_CACHARE = [
   'icons/icona-maskable-512.png',
   'icons/apple-touch-icon.png',
   'shared/css/base.css',
+  'shared/css/gioco.css',
+  'shared/css/scacchiera.css',
+  'shared/js/audio.js',
+  'shared/js/feedback.js',
   'shared/js/giochi.js',
+  'shared/js/livelli.js',
   'shared/js/menu.js',
+  'shared/js/pezzi.js',
+  'shared/js/progressi.js',
   'shared/js/pwa.js',
+  'shared/js/scacchiera.js',
+  'shared/js/ui.js',
   'shared/img/icone/scacchiera.svg',
+  'shared/img/icone/stella.svg',
   'shared/img/pezzi/wK.svg',
   'shared/img/pezzi/wQ.svg',
   'shared/img/pezzi/wR.svg',
@@ -71,6 +81,11 @@ self.addEventListener('fetch', (evento) => {
 async function primaCache(richiesta) {
   const inCache = await caches.match(richiesta, { ignoreSearch: true });
   if (inCache) return inCache;
+  // "giochi/x/" è salvato in cache come "giochi/x/index.html"
+  if (richiesta.mode === 'navigate' && new URL(richiesta.url).pathname.endsWith('/')) {
+    const indice = await caches.match(new URL('index.html', richiesta.url).href);
+    if (indice) return indice;
+  }
   try {
     return await fetch(richiesta);
   } catch {

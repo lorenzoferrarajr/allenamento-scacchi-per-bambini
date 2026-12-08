@@ -1,0 +1,130 @@
+/* ==========================================================
+   Scacchiera condivisa (shared/js/scacchiera.js)
+   La dimensione si imposta con --lato sul contenitore o sulla scacchiera.
+   ========================================================== */
+
+.scacchiera {
+  position: relative;
+  width: var(--lato, 100%);
+  aspect-ratio: 1;
+  flex: none;
+  container-type: inline-size;
+  touch-action: none;
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px #8b5e3c, 0 10px 30px rgba(31, 42, 68, 0.3);
+}
+
+.scacchiera__case {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* i segni delle case restano sotto oggetti e pezzi */
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.casa { position: relative; }
+.casa--chiara { background: var(--c-casa-chiara); }
+.casa--scura  { background: var(--c-casa-scura); }
+
+.casa::after, .casa::before { content: ''; position: absolute; pointer-events: none; }
+.casa::after { inset: 0; }
+
+.casa--ultima::after      { background: rgba(155, 199, 0, 0.35); }
+.casa--evidenziata::after { background: rgba(61, 139, 253, 0.45); }
+.casa--selezionata::after { background: rgba(255, 221, 0, 0.55); }
+.casa--giusta::after      { background: rgba(63, 179, 107, 0.65); }
+.casa--sbagliata::after   { background: rgba(242, 84, 91, 0.6); }
+.casa--sopra::after       { box-shadow: inset 0 0 0 0.9cqw rgba(255, 255, 255, 0.9); }
+
+/* Mossa possibile: pallino. Cattura possibile: anello. */
+.casa--possibile::before {
+  inset: 35%;
+  border-radius: 50%;
+  background: rgba(20, 85, 30, 0.45);
+  z-index: 1;
+}
+.casa--cattura::before {
+  inset: 3%;
+  border-radius: 50%;
+  border: 1.1cqw solid rgba(20, 85, 30, 0.5);
+  z-index: 1;
+}
+
+.coord {
+  position: absolute;
+  font-size: 2.2cqw;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.casa--chiara .coord { color: var(--c-casa-scura); }
+.casa--scura .coord  { color: var(--c-casa-chiara); }
+.coord--colonna { right: 6%; bottom: 5%; }
+.coord--traversa { left: 6%; top: 6%; }
+
+.scacchiera__oggetti,
+.scacchiera__pezzi {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pezzo,
+.oggetto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  transition: transform var(--durata, 250ms) ease;
+  will-change: transform;
+}
+
+.pezzo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.pezzo--in-movimento { z-index: 5; }
+.pezzo--trascinato { transition: none; z-index: 10; }
+.pezzo--trascinato img {
+  transform: scale(1.3);
+  filter: drop-shadow(0 1.2cqw 0.8cqw rgba(0, 0, 0, 0.35));
+}
+
+.pezzo--entra img { animation: pezzo-entra 0.3s ease backwards; }
+.pezzo--esce img  { animation: pezzo-esce var(--durata, 250ms) ease forwards; }
+.pezzo--no img    { animation: pezzo-no 0.45s ease; }
+
+@keyframes pezzo-entra { from { transform: scale(0); } }
+@keyframes pezzo-esce  { to { transform: scale(0); opacity: 0; } }
+@keyframes pezzo-no {
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(5deg); }
+}
+
+/* Oggetti sulle case: stelle, bersagli, numeri… */
+.oggetto {
+  display: grid;
+  place-items: center;
+  font-size: 7cqw;
+  line-height: 1;
+}
+.oggetto > img { width: 70%; height: 70%; }
+.oggetto--entra > * { animation: oggetto-entra 0.4s cubic-bezier(.3, 1.6, .6, 1) backwards; }
+.oggetto--esce > *  { animation: oggetto-esce 0.4s ease forwards; }
+@keyframes oggetto-entra { from { transform: scale(0); } }
+@keyframes oggetto-esce  { to { transform: scale(1.8); opacity: 0; } }
+
+.oggetto--fluttua > * { animation: oggetto-entra 0.4s cubic-bezier(.3, 1.6, .6, 1) backwards, fluttua 1.6s ease-in-out 0.4s infinite; }
+@keyframes fluttua { 50% { transform: translateY(-6%) scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pezzo, .pezzo img, .oggetto > * { transition: none; animation: none !important; }
+}
