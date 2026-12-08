@@ -1,0 +1,33 @@
+// ==========================================================
+// Ciclo comune dei giochi a livelli:
+// scelta livello → gioca → vittoria → ancora / avanti.
+//
+//   avviaGioco({
+//     id: 'mio-gioco', titolo: 'Il mio gioco', icona: '...svg',
+//     livelli,                               // array (es. da livelli.json)
+//     gioca: async (livello, indice) => 3,   // restituisce le stelle (1–3)
+//   });
+// ==========================================================
+
+import { creaBarra, schermataLivelli, schermataVittoria, numeroLivello } from './ui.js';
+import { salvaLivello } from './progressi.js';
+
+const FRASI = {
+  3: ['Fantastico!', 'Super!', 'Evviva!', 'Perfetto!'],
+  2: ['Molto bene!', 'Ottimo lavoro!'],
+  1: ["Ce l'hai fatta!", 'Ben fatto!'],
+};
+const aCaso = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+export async function avviaGioco({ id, titolo, icona, livelli, gioca }) {
+  creaBarra();
+  const scegli = () => schermataLivelli({ titolo, icona, gioco: id, totale: livelli.length });
+  let n = await scegli();
+  for (;;) {
+    numeroLivello(n);
+    const stelle = await gioca(livelli[n], n);
+    salvaLivello(id, n, stelle);
+    const scelta = await schermataVittoria({ stelle, testo: aCaso(FRASI[stelle]) });
+    if (scelta === 'avanti') n = n + 1 < livelli.length ? n + 1 : await scegli();
+  }
+}

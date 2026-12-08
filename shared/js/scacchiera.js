@@ -35,6 +35,7 @@ export class Scacchiera {
       colori: ['w'],          // colori dei pezzi che il bambino può muovere
       durata: 250,            // ms delle animazioni
       cavalloAElle: true,     // il cavallo si muove disegnando la L (prima 2 case, poi 1)
+      sciaCavallo: true,      // colora per un attimo le case della L mentre il cavallo passa
       // (casa, scacchiera) → array di case consentite, oppure null = qualunque casa
       mossePossibili: (da, sc) => caseRaggiungibili(da, sc.mappa()).map((m) => m.casa),
       puoSelezionare: null,   // (casa, codice, sc) → boolean; sostituisce "colori"
@@ -128,12 +129,18 @@ export class Scacchiera {
       return;
     }
     const tappe = !diretto && this.opz.cavalloAElle && tipo(p.codice) === 'N' ? this._percorsoCavallo(da, a) : [a];
+    const scia = tappe.length > 1 && this.opz.sciaCavallo;
+    if (scia) { clearTimeout(this._timerScia); this.togliSegni('scia'); this.segna(da, 'scia'); }
     p.el.classList.add('pezzo--in-movimento');
+    let partenza = da;
     for (const tappa of tappe) {
+      if (scia) this.segna(this._caseTra(partenza, tappa), 'scia');
       this._posiziona(p.el, tappa);
       await attendi(this.opz.durata);
+      partenza = tappa;
     }
     p.el.classList.remove('pezzo--in-movimento');
+    if (scia) this._timerScia = setTimeout(() => this.togliSegni('scia'), 700);
     if (catturato) this._eliminaPezzo(catturato.el, true); // viene "mangiato" quando l'altro arriva
   }
 
@@ -270,6 +277,18 @@ export class Scacchiera {
     if (Math.abs(dc * dr) !== 2) return [a]; // non è un salto a L
     const angolo = Math.abs(dc) === 2 ? casa(q.c, p.r) : casa(p.c, q.r);
     return [angolo, a];
+  }
+
+  /** Case in linea retta da `da` (esclusa) ad `a` (inclusa). */
+  _caseTra(da, a) {
+    const p = coordinate(da), q = coordinate(a);
+    const dc = Math.sign(q.c - p.c), dr = Math.sign(q.r - p.r);
+    const elenco = [];
+    for (let c = p.c + dc, r = p.r + dr; ; c += dc, r += dr) {
+      elenco.push(casa(c, r));
+      if (c === q.c && r === q.r) break;
+    }
+    return elenco;
   }
 
   _eliminaPezzo(el, animazione) {

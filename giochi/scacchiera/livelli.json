@@ -1,0 +1,58 @@
+[
+  {
+    "zona": "traversa:1",
+    "aiuto": true,
+    "istruzione": "Questa è una TRAVERSA. Toccala tutta!",
+    "voce": "Questa fila di case, da sinistra a destra, si chiama traversa. Tocca tutte le sue case!"
+  },
+  {
+    "zona": "colonna:a",
+    "aiuto": true,
+    "istruzione": "Questa è una COLONNA. Toccala tutta!",
+    "voce": "Questa fila di case, dal basso verso l'alto, si chiama colonna. Tocca tutte le sue case!"
+  },
+  {
+    "zona": "diagonale:a1-h8",
+    "aiuto": true,
+    "istruzione": "Questa è una DIAGONALE. Toccala tutta!",
+    "voce": "Queste case vanno di sbieco, come una scala: si chiamano diagonale. Toccale tutte!"
+  },
+  {
+    "zona": "traversa:5",
+    "segno": "a5",
+    "istruzione": "Tocca tutta la TRAVERSA della stella!",
+    "voce": "Tocca tutte le case della traversa dove c'è la stella!"
+  },
+  {
+    "zona": "colonna:d",
+    "segno": "d4",
+    "istruzione": "Tocca tutta la COLONNA della stella!",
+    "voce": "Tocca tutte le case della colonna dove c'è la stella!"
+  },
+  {
+    "zona": "diagonale:h1-a8",
+    "segno": "h1",
+    "istruzione": "Tocca tutta la DIAGONALE della stella!",
+    "voce": "Parti dalla stella e tocca tutte le case della diagonale!"
+  },
+  {
+    "zona": "traversa:3",
+    "filtro": "chiare",
+    "aiuto": true,
+    "istruzione": "Tocca solo le case CHIARE!",
+    "voce": "Nella traversa blu, tocca solo le case chiare!"
+  },
+  {
+    "zona": "colonna:f",
+    "filtro": "scure",
+    "aiuto": true,
+    "istruzione": "Tocca solo le case SCURE!",
+    "voce": "Nella colonna blu, tocca solo le case scure!"
+  },
+  {
+    "zona": "diagonale:a3-f8",
+    "segno": "a3",
+    "istruzione": "Tocca la DIAGONALE che sale!",
+    "voce": "Parti dalla stella e sali in diagonale fino in cima! Guarda: le case hanno tutte lo stesso colore."
+  }
+]

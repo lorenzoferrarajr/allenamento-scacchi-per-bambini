@@ -23,16 +23,28 @@ Riferimento rapido per scrivere un nuovo gioco. Tutti i moduli sono ES modules s
 </html>
 ```
 
+Per un gioco a livelli (il caso normale) basta `avviaGioco`, che gestisce barra, scelta del livello,
+salvataggio delle stelle e schermata di vittoria:
+
 ```js
 import { Scacchiera } from '../../shared/js/scacchiera.js';
-import { creaBarra, istruzione, schermataInizio, schermataVittoria } from '../../shared/js/ui.js';
-import { suona } from '../../shared/js/audio.js';
+import { istruzione } from '../../shared/js/ui.js';
+import { avviaGioco } from '../../shared/js/gioco.js';
+import { caricaLivelli } from '../../shared/js/livelli.js';
 
-creaBarra();                                   // registra anche il service worker
 const sc = new Scacchiera(document.querySelector('#tavolo'), { /* opzioni */ });
-await schermataInizio({ titolo: 'Nome del gioco', icona: '../../shared/img/pezzi/wN.svg' });
-istruzione('Muovi il cavallo!');
+
+function gioca(livello, indice) {
+  return new Promise((fine) => {
+    // prepara la scacchiera, istruzione('…'), e quando il bambino ha finito: fine(stelle 1–3)
+  });
+}
+
+avviaGioco({ id: 'mio-gioco', titolo: 'Il mio gioco', icona: '…svg', livelli: await caricaLivelli(), gioca });
 ```
+
+Esempi completi: `giochi/scacchiera/` (tocchi sulle case), `giochi/pezzi/` (carte, senza scacchiera),
+`giochi/come-si-muove/` (mosse dei pezzi).
 
 Ricordarsi poi di: aggiungere i file in `sw.js` (`npm run verifica`), mettere `pronto: true` in `shared/js/giochi.js`.
 
@@ -47,6 +59,7 @@ Opzioni del costruttore:
 | `interattiva` | `true` | i pezzi si possono muovere |
 | `mostraMosse` | `true` | pallini sulle case raggiungibili del pezzo selezionato |
 | `cavalloAElle` | `true` | il cavallo si sposta disegnando la L (prima 2 case, poi 1); non quando è trascinato |
+| `sciaCavallo` | `true` | durante la L le case attraversate si colorano di arancione per un attimo |
 | `colori` | `['w']` | colori che il bambino può muovere |
 | `mossePossibili(da, sc)` | movimenti di `pezzi.js` | array di case consentite, o `null` = qualunque casa |
 | `puoSelezionare(casa, codice, sc)` | — | sostituisce `colori` |
@@ -63,7 +76,7 @@ Metodi principali: `posizione(fen)`, `mappa()`, `fen()`, `pezzoIn(casa)`, `metti
 `segna(case, classe)` / `togliSegni(classe?)`, `aggiungiOggetto(casa, html, classe)` / `togliOggetto(casa)` /
 `oggettoIn(casa)` / `togliOggetti()`, `seleziona(casa)` / `deseleziona()`, `scuoti(casa)`, `elementoCasa(casa)`.
 
-Classi per `segna`: `selezionata`, `possibile`, `cattura`, `sopra`, `ultima`, `giusta`, `sbagliata`, `evidenziata`.
+Classi per `segna`: `selezionata`, `possibile`, `cattura`, `sopra`, `ultima`, `giusta`, `sbagliata`, `evidenziata`, `scia`.
 Classe per oggetti animati: `oggetto--fluttua`.
 
 ## `pezzi.js`
@@ -76,9 +89,17 @@ Case `'a1'`…`'h8'`, codici `'wK'`, `'bP'`…, posizioni come `Map casa → cod
 
 Regole "libere": niente scacco, arrocco, en passant, promozione.
 
+## `gioco.js`
+
+`avviaGioco({ id, titolo, icona, livelli, gioca })` — ciclo scelta livello → `gioca(livello, indice)` (Promise di 1–3 stelle)
+→ salvataggio → vittoria → ancora / avanti.
+
 ## `ui.js`
 
-- `creaBarra()` — barra con 🏠 menu, fumetto, 🔊 riascolta.
+- `creaBarra()` — barra con 🏠 menu, numero del livello, fumetto, 🔊 riascolta.
+- `numeroLivello(n)` — mostra il numero del livello (n da 0).
+- `schermataLivelli({titolo, icona, gioco, totale})` → Promise dell'indice scelto (sblocca l'audio).
+- `schermataPresentazione({immagine, testo, voce})` → Promise al tocco di ▶ (per presentare un pezzo o una regola).
 - `istruzione(testo, {voce?, file?})` — mostra e legge l'istruzione.
 - `schermataInizio({titolo, icona})` → Promise al tocco (sblocca l'audio su iPad).
 - `schermataVittoria({stelle, testo, avanti})` → Promise `'ancora' | 'avanti'`.
@@ -95,7 +116,8 @@ Regole "libere": niente scacco, arrocco, en passant, promozione.
 ## `progressi.js`
 
 `stelleLivello(gioco, n)`, `salvaLivello(gioco, n, stelle)` (tiene il migliore), `livelloSbloccato(gioco, n)`,
-`prossimoLivello(gioco, totale)`, `totaleStelle(gioco)`, `azzeraProgressi(gioco?)`.
+`prossimoLivello(gioco, totale)`, `totaleStelle(gioco)`, `azzeraProgressi(gioco?)`,
+`stelleDaErrori(errori, perDue = 2)` (0 errori → 3, fino a `perDue` → 2, altrimenti 1).
 
 ## `livelli.js`
 

@@ -1,0 +1,166 @@
+[
+  {
+    "pezzo": "R",
+    "da": "a1",
+    "stelle": [
+      "a6"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "R",
+    "da": "a1",
+    "stelle": [
+      "a5",
+      "e5",
+      "e8"
+    ],
+    "aiuto": true
+  },
+  {
+    "pezzo": "R",
+    "da": "d4",
+    "stelle": [
+      "d8",
+      "h8",
+      "h1",
+      "a1"
+    ]
+  },
+  {
+    "pezzo": "R",
+    "da": "a1",
+    "stelle": [
+      "a8",
+      "h8"
+    ],
+    "altri": {
+      "a4": "wP"
+    },
+    "aiuto": true,
+    "istruzione": "La torre NON può saltare!",
+    "voce": "Attenzione: la torre non può saltare il pedone. Trova un'altra strada!"
+  },
+  {
+    "pezzo": "B",
+    "da": "c1",
+    "stelle": [
+      "f4"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "B",
+    "da": "c1",
+    "stelle": [
+      "e3",
+      "g5",
+      "d8",
+      "a5"
+    ],
+    "aiuto": true
+  },
+  {
+    "pezzo": "B",
+    "da": "f1",
+    "stelle": [
+      "h3",
+      "c4",
+      "e8",
+      "a6"
+    ]
+  },
+  {
+    "pezzo": "Q",
+    "da": "d1",
+    "stelle": [
+      "d5",
+      "h5",
+      "e8"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "Q",
+    "da": "d1",
+    "stelle": [
+      "a4",
+      "h4",
+      "b7",
+      "g8"
+    ]
+  },
+  {
+    "pezzo": "K",
+    "da": "e1",
+    "stelle": [
+      "e2",
+      "f3",
+      "g3"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "K",
+    "da": "e4",
+    "stelle": [
+      "c3",
+      "e6",
+      "g4",
+      "f2"
+    ]
+  },
+  {
+    "pezzo": "N",
+    "da": "b1",
+    "stelle": [
+      "c3"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "N",
+    "da": "b1",
+    "stelle": [
+      "c3",
+      "e4",
+      "f6",
+      "d7"
+    ],
+    "aiuto": true
+  },
+  {
+    "pezzo": "N",
+    "da": "g1",
+    "stelle": [
+      "h3",
+      "f4",
+      "e6",
+      "g7"
+    ]
+  },
+  {
+    "pezzo": "P",
+    "da": "e2",
+    "stelle": [
+      "e4",
+      "e6"
+    ],
+    "aiuto": true,
+    "intro": true
+  },
+  {
+    "pezzo": "P",
+    "da": "c2",
+    "stelle": [
+      "c3",
+      "c5",
+      "c7"
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { GIOCHI } from './giochi.js';
 import { registraServiceWorker } from './pwa.js';
+import { totaleStelle } from './progressi.js';
 
 const griglia = document.querySelector('#giochi');
 
@@ -15,6 +16,7 @@ GIOCHI.forEach((gioco, i) => {
     <img class="scheda__icona" src="${gioco.icona}" alt="">
     <span class="scheda__titolo">${gioco.titolo}</span>
     ${gioco.pronto ? '' : '<span class="scheda__lucchetto" aria-label="presto">🔒</span>'}
+    ${totaleStelle(gioco.id) ? `<span class="scheda__stelle">★ ${totaleStelle(gioco.id)}</span>` : ''}
   `;
   griglia.append(scheda);
 });

@@ -46,6 +46,11 @@ export function totaleStelle(gioco) {
   return Object.values(leggi().giochi[gioco]?.livelli ?? {}).reduce((a, b) => a + b, 0);
 }
 
+/** Stelle da numero di errori: 0 → 3 stelle, fino a `perDue` → 2, altrimenti 1. */
+export function stelleDaErrori(errori, perDue = 2) {
+  return errori === 0 ? 3 : errori <= perDue ? 2 : 1;
+}
+
 export function azzeraProgressi(gioco) {
   const dati = leggi();
   if (gioco) delete dati.giochi[gioco]; else dati.giochi = {};

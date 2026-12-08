@@ -150,6 +150,18 @@ img { -webkit-user-drag: none; user-select: none; }
   text-align: center;
 }
 
+.scheda__stelle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c-giallo);
+  color: var(--c-testo);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
 .scheda--bloccata { opacity: 0.55; filter: grayscale(0.6); }
 .scheda--bloccata:active { transform: none; }
 .scheda__lucchetto {

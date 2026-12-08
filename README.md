@@ -24,7 +24,7 @@ Pagina di prova del motore condiviso: http://localhost:8000/dev/prova-scacchiera
 ### Test
 
 ```sh
-npm test          # logica dei pezzi (node --test, nessuna dipendenza da installare)
+npm test          # logica dei pezzi e validità dei livelli (node --test, nessuna dipendenza)
 npm run verifica  # tutti i file sono nella cache offline?
 ```
 

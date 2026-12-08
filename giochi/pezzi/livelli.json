@@ -1,0 +1,92 @@
+[
+  {
+    "tipo": "chi-e",
+    "nuovi": [
+      "K",
+      "Q"
+    ],
+    "pezzi": [
+      "wK",
+      "wQ"
+    ],
+    "turni": 4
+  },
+  {
+    "tipo": "chi-e",
+    "nuovi": [
+      "R",
+      "B"
+    ],
+    "pezzi": [
+      "wK",
+      "wQ",
+      "wR",
+      "wB"
+    ],
+    "turni": 6
+  },
+  {
+    "tipo": "chi-e",
+    "nuovi": [
+      "N",
+      "P"
+    ],
+    "pezzi": [
+      "wK",
+      "wQ",
+      "wR",
+      "wB",
+      "wN",
+      "wP"
+    ],
+    "turni": 8
+  },
+  {
+    "tipo": "chi-e",
+    "intro": {
+      "immagine": "bK",
+      "testo": "Anche i pezzi NERI!",
+      "voce": "Anche i pezzi neri hanno gli stessi nomi. Proviamo!"
+    },
+    "pezzi": [
+      "bK",
+      "bQ",
+      "bR",
+      "bB",
+      "bN",
+      "bP"
+    ],
+    "turni": 8
+  },
+  {
+    "tipo": "chi-e",
+    "pezzi": [
+      "wK",
+      "bQ",
+      "wR",
+      "bB",
+      "wN",
+      "bP"
+    ],
+    "turni": 8
+  },
+  {
+    "tipo": "memory",
+    "coppie": [
+      "K",
+      "Q",
+      "R"
+    ]
+  },
+  {
+    "tipo": "memory",
+    "coppie": [
+      "K",
+      "Q",
+      "R",
+      "B",
+      "N",
+      "P"
+    ]
+  }
+]
