@@ -14,7 +14,7 @@
 // testo della frase, quindi quelle già scaricate si riprendono dalla cache vecchia.
 // ==========================================================
 
-const VERSIONE = 'v8';
+const VERSIONE = 'v9';
 const NOME_CACHE = `scacchi-${VERSIONE}`;
 
 const FILE_DA_CACHARE = [

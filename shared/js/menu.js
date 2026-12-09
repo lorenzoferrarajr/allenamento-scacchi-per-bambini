@@ -145,4 +145,4 @@ aggiornaAvatar();
 // La prima volta si sceglie subito chi gioca
 if (!impostazioni().giocatore) schermataChiGioca();
 
-registraServiceWorker();
+registraServiceWorker({ ricaricaSeAggiornato: true });
